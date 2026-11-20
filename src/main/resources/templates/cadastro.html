@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Cadastro — Caronas UMC</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<main>
+    <h1>Criar conta</h1>
+    <div class="card">
+        <form th:action="@{/cadastro}" th:object="${form}" method="post">
+            <p class="erro" th:if="${#fields.hasGlobalErrors()}" th:each="erro : ${#fields.globalErrors()}" th:text="${erro}"></p>
+
+            <label>Nome
+                <input type="text" th:field="*{nome}" required>
+            </label>
+            <span class="erro" th:errors="*{nome}"></span>
+
+            <label>E-mail
+                <input type="email" th:field="*{email}" required>
+            </label>
+            <span class="erro" th:errors="*{email}"></span>
+
+            <label>RA
+                <input type="text" th:field="*{ra}" inputmode="numeric" required>
+            </label>
+            <span class="erro" th:errors="*{ra}"></span>
+
+            <label>CPF
+                <input type="text" th:field="*{cpf}" required>
+            </label>
+            <span class="erro" th:errors="*{cpf}"></span>
+
+            <label>Curso
+                <input type="text" th:field="*{curso}" required>
+            </label>
+            <span class="erro" th:errors="*{curso}"></span>
+
+            <label>Senha
+                <input type="password" th:field="*{senha}" required>
+            </label>
+            <span class="erro" th:errors="*{senha}"></span>
+
+            <label>Confirmar senha
+                <input type="password" th:field="*{confirmarSenha}" required>
+            </label>
+            <span class="erro" th:errors="*{confirmarSenha}"></span>
+
+            <button type="submit">Cadastrar</button>
+        </form>
+    </div>
+    <p><a href="/">Voltar</a></p>
+</main>
+</body>
+</html>

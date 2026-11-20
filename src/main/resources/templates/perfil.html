@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Perfil — Caronas UMC</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header>
+    <h1>Meu perfil</h1>
+    <nav>
+        <a href="/veiculos">Veículos</a>
+        <form class="sair" th:action="@{/logout}" method="post">
+            <button type="submit">Sair</button>
+        </form>
+    </nav>
+</header>
+<main>
+    <p class="sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+    <div class="card">
+        <p>E-mail: <strong th:text="${usuario.email}"></strong></p>
+        <p>RA: <strong th:text="${usuario.ra}"></strong></p>
+        <p>CPF: <strong th:text="${usuario.cpfMascarado}"></strong></p>
+        <p>Avaliação: <strong th:text="${usuario.avaliacao}"></strong></p>
+
+        <form th:action="@{/perfil}" th:object="${form}" method="post">
+            <label>Nome
+                <input type="text" th:field="*{nome}" required>
+            </label>
+            <span class="erro" th:errors="*{nome}"></span>
+
+            <label>Curso
+                <input type="text" th:field="*{curso}" required>
+            </label>
+            <span class="erro" th:errors="*{curso}"></span>
+
+            <button type="submit">Salvar</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

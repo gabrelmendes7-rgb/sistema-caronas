@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title th:text="${titulo}">Veículo — Caronas UMC</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<main>
+    <h1 th:text="${titulo}">Veículo</h1>
+    <div class="card">
+        <form th:action="${veiculoId == null} ? @{/veiculos} : @{/veiculos/{id}(id=${veiculoId})}"
+              th:object="${form}" method="post">
+            <label>Modelo
+                <input type="text" th:field="*{modelo}" required>
+            </label>
+            <span class="erro" th:errors="*{modelo}"></span>
+
+            <label>Cor
+                <input type="text" th:field="*{cor}" required>
+            </label>
+            <span class="erro" th:errors="*{cor}"></span>
+
+            <label>Placa
+                <input type="text" th:field="*{placa}" required>
+            </label>
+            <span class="erro" th:errors="*{placa}"></span>
+
+            <button type="submit">Salvar</button>
+        </form>
+    </div>
+    <p><a href="/veiculos">Voltar</a></p>
+</main>
+</body>
+</html>
