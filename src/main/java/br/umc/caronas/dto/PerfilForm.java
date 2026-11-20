@@ -13,6 +13,10 @@ public class PerfilForm {
     @Size(max = 100, message = "O curso deve ter no máximo 100 caracteres")
     private String curso;
 
+    private String senhaAtual;
+
+    private String novaSenha;
+
     public String getNome() {
         return nome;
     }
@@ -27,5 +31,21 @@ public class PerfilForm {
 
     public void setCurso(String curso) {
         this.curso = curso;
+    }
+
+    public String getSenhaAtual() {
+        return senhaAtual;
+    }
+
+    public void setSenhaAtual(String senhaAtual) {
+        this.senhaAtual = senhaAtual;
+    }
+
+    public String getNovaSenha() {
+        return novaSenha;
+    }
+
+    public void setNovaSenha(String novaSenha) {
+        this.novaSenha = novaSenha;
     }
 }

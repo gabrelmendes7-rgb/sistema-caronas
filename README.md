@@ -32,6 +32,20 @@ Integrantes: veja [INTEGRANTES.md](INTEGRANTES.md).
 
 4. Acesse <http://localhost:8080>.
 
+## O que já funciona
+
+- Cadastro em `/cadastro`. A senha é gravada com hash BCrypt, nunca em texto puro.
+- Login em `/login` (tela padrão do Spring Security). No campo **Username**, use o e-mail.
+- Perfil, veículos e troca de senha exigem login.
+- `/admin/usuarios` só abre para o perfil `ADMIN`. Um usuário comum vê "Acesso negado".
+
+Para promover um administrador, entre no MySQL e rode (depois faça login de novo):
+
+```sql
+USE caronas_umc;
+UPDATE usuario SET perfil = 'ADMIN' WHERE email = 'seu-email@exemplo.com';
+```
+
 ## Configurações sensíveis
 
 A senha do banco **não está no código**. O `application.properties` lê `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`

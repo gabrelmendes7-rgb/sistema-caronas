@@ -10,4 +10,9 @@ public class HomeController {
     public String inicio() {
         return "inicio";
     }
+
+    @GetMapping("/acesso-negado")
+    public String acessoNegado() {
+        return "acesso-negado";
+    }
 }

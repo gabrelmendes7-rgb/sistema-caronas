@@ -17,8 +17,18 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        // As rotas ainda ficam abertas: o login e o controle de acesso entram no próximo passo.
-        http.authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
+        http
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/", "/cadastro", "/css/**", "/acesso-negado", "/error").permitAll()
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .anyRequest().authenticated())
+                .formLogin(form -> form
+                        .defaultSuccessUrl("/veiculos", true)
+                        .permitAll())
+                .logout(logout -> logout
+                        .logoutSuccessUrl("/login?logout")
+                        .permitAll())
+                .exceptionHandling(ex -> ex.accessDeniedPage("/acesso-negado"));
         return http.build();
     }
 }

@@ -73,11 +73,19 @@ public class UsuarioController {
                                   Model model,
                                   RedirectAttributes redirect) {
         Usuario usuario = usuarioService.usuarioLogado();
+        String novaSenha = form.getNovaSenha();
+        boolean trocarSenha = novaSenha != null && !novaSenha.isBlank();
+        if (trocarSenha && (novaSenha.length() < 8 || novaSenha.length() > 50)) {
+            result.rejectValue("novaSenha", "tamanho", "A nova senha deve ter entre 8 e 50 caracteres");
+        }
+        if (trocarSenha && !usuarioService.senhaConfere(usuario, form.getSenhaAtual())) {
+            result.rejectValue("senhaAtual", "incorreta", "Senha atual incorreta");
+        }
         if (result.hasErrors()) {
             model.addAttribute("usuario", usuario);
             return "perfil";
         }
-        usuarioService.atualizarPerfil(usuario, form);
+        usuarioService.atualizarPerfil(usuario, form, trocarSenha ? novaSenha : null);
         redirect.addFlashAttribute("sucesso", "Perfil atualizado.");
         return "redirect:/perfil";
     }

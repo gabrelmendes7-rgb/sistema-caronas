@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 import static org.springframework.http.HttpStatus.UNAUTHORIZED;
 
 @Service
@@ -56,10 +58,24 @@ public class UsuarioService {
     }
 
     @Transactional
-    public void atualizarPerfil(Usuario usuario, PerfilForm form) {
+    public void atualizarPerfil(Usuario usuario, PerfilForm form, String novaSenha) {
         usuario.setNome(form.getNome().trim());
         usuario.setCurso(form.getCurso().trim());
+        if (novaSenha != null) {
+            usuario.setSenha(passwordEncoder.encode(novaSenha));
+        }
         usuarios.save(usuario);
+    }
+
+    public boolean senhaConfere(Usuario usuario, String senhaInformada) {
+        return senhaInformada != null
+                && !senhaInformada.isBlank()
+                && passwordEncoder.matches(senhaInformada, usuario.getSenha());
+    }
+
+    @Transactional(readOnly = true)
+    public List<Usuario> listarTodos() {
+        return usuarios.findAll();
     }
 
     @Transactional(readOnly = true)

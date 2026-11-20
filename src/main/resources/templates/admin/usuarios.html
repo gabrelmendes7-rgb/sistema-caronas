@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Usuários — Caronas UMC</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header>
+    <h1>Usuários</h1>
+    <nav>
+        <a href="/veiculos">Veículos</a>
+        <form class="sair" th:action="@{/logout}" method="post">
+            <button type="submit">Sair</button>
+        </form>
+    </nav>
+</header>
+<main>
+    <table>
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>RA</th>
+            <th>Curso</th>
+            <th>Perfil</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="usuario : ${usuarios}">
+            <td th:text="${usuario.nome}"></td>
+            <td th:text="${usuario.email}"></td>
+            <td th:text="${usuario.ra}"></td>
+            <td th:text="${usuario.curso}"></td>
+            <td th:text="${usuario.perfil}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
