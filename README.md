@@ -35,7 +35,7 @@ Integrantes: veja [INTEGRANTES.md](INTEGRANTES.md).
 ## O que já funciona
 
 - Cadastro em `/cadastro`. A senha é gravada com hash BCrypt, nunca em texto puro.
-- Login em `/login` (tela padrão do Spring Security). No campo **Username**, use o e-mail.
+- Login em `/login`. O campo de usuário é o e-mail.
 - Perfil, veículos e troca de senha exigem login.
 - `/admin/usuarios` só abre para o perfil `ADMIN`. Um usuário comum vê "Acesso negado".
 

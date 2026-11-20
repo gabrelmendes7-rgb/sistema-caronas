@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Entrar — Caronas UMC</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<main>
+    <h1>Entrar</h1>
+    <p class="sucesso" th:if="${param.cadastro}">Conta criada. Entre com seu e-mail e sua senha.</p>
+    <p class="sucesso" th:if="${param.logout}">Você saiu da sua conta.</p>
+    <p class="erro" th:if="${param.error}">E-mail ou senha incorretos.</p>
+    <div class="card">
+        <form th:action="@{/login}" method="post">
+            <label>E-mail
+                <input type="email" name="username" required autofocus>
+            </label>
+            <label>Senha
+                <input type="password" name="password" required>
+            </label>
+            <button type="submit">Entrar</button>
+        </form>
+    </div>
+    <p><a href="/cadastro">Criar conta</a></p>
+</main>
+</body>
+</html>
