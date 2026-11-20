@@ -1,0 +1,38 @@
+# Sistema de Caronas UMC
+
+Aplicação web para estudantes da Universidade de Mogi das Cruzes (UMC) oferecerem e reservarem caronas
+com origem ou destino no campus.
+
+**Stack:** Java 21, Spring Boot 4, Spring Security, Spring Data JPA, Thymeleaf, MySQL 8 e Maven (wrapper incluso).
+
+Integrantes: veja [INTEGRANTES.md](INTEGRANTES.md).
+
+## Pré-requisitos
+
+- JDK 21 ou superior
+- MySQL 8.0.16 ou superior em execução
+- Não é necessário instalar o Maven: use `mvnw` / `mvnw.cmd`
+
+## Como rodar
+
+1. Copie `.env.example` para `.env` e preencha usuário e senha do seu MySQL:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+2. (Opcional) Crie o banco manualmente com `database/schema.sql`. Se não fizer isso, a aplicação cria o banco
+   `caronas_umc` e as tabelas automaticamente na primeira execução.
+
+3. Suba a aplicação:
+
+   ```powershell
+   .\mvnw.cmd spring-boot:run
+   ```
+
+4. Acesse <http://localhost:8080>.
+
+## Configurações sensíveis
+
+A senha do banco **não está no código**. O `application.properties` lê `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`
+de variáveis de ambiente ou do arquivo `.env` (que está no `.gitignore`).
