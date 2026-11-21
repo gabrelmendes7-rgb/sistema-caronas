@@ -7,6 +7,7 @@ import br.umc.caronas.model.SentidoCarona;
 import br.umc.caronas.model.Usuario;
 import br.umc.caronas.service.CampusService;
 import br.umc.caronas.service.CaronaService;
+import br.umc.caronas.service.ReservaService;
 import br.umc.caronas.service.UsuarioService;
 import br.umc.caronas.service.VeiculoService;
 import jakarta.validation.Valid;
@@ -24,15 +25,18 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class CaronaController {
 
     private final CaronaService caronaService;
+    private final ReservaService reservaService;
     private final UsuarioService usuarioService;
     private final VeiculoService veiculoService;
     private final CampusService campusService;
 
     public CaronaController(CaronaService caronaService,
+                            ReservaService reservaService,
                             UsuarioService usuarioService,
                             VeiculoService veiculoService,
                             CampusService campusService) {
         this.caronaService = caronaService;
+        this.reservaService = reservaService;
         this.usuarioService = usuarioService;
         this.veiculoService = veiculoService;
         this.campusService = campusService;
@@ -87,8 +91,14 @@ public class CaronaController {
     public String detalhe(@PathVariable Long id, Model model) {
         Usuario usuario = usuarioService.usuarioLogado();
         Carona carona = caronaService.buscar(id);
+        boolean ehMotorista = carona.getMotorista().getId().equals(usuario.getId());
         model.addAttribute("carona", carona);
-        model.addAttribute("ehMotorista", carona.getMotorista().getId().equals(usuario.getId()));
+        model.addAttribute("ehMotorista", ehMotorista);
+        if (ehMotorista) {
+            model.addAttribute("reservas", reservaService.listarDaCarona(carona));
+        } else {
+            model.addAttribute("jaReservou", reservaService.temReservaAtiva(carona, usuario));
+        }
         return "carona/detalhe";
     }
 

@@ -48,6 +48,45 @@
               th:action="@{/caronas/{id}/concluir(id=${carona.id})}" method="post" class="sair">
             <button type="submit">Concluir carona</button>
         </form>
+
+        <h2>Solicitações</h2>
+        <p th:if="${#lists.isEmpty(reservas)}">Ninguém pediu esta carona ainda.</p>
+        <table th:if="${not #lists.isEmpty(reservas)}">
+            <thead>
+            <tr>
+                <th>Passageiro</th>
+                <th>Curso</th>
+                <th>Situação</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="reserva : ${reservas}">
+                <td th:text="${reserva.passageiro.nome}"></td>
+                <td th:text="${reserva.passageiro.curso}"></td>
+                <td th:text="${reserva.statusReserva.descricao}"></td>
+                <td class="acoes">
+                    <form th:if="${reserva.statusReserva.name() == 'PENDENTE'}"
+                          th:action="@{/reservas/{id}/aceitar(id=${reserva.id})}" method="post" class="sair">
+                        <button type="submit">Aceitar</button>
+                    </form>
+                    <form th:if="${reserva.statusReserva.name() == 'PENDENTE'}"
+                          th:action="@{/reservas/{id}/recusar(id=${reserva.id})}" method="post" class="sair">
+                        <button type="submit">Recusar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:unless="${ehMotorista}">
+        <p th:if="${jaReservou}">Você já tem uma reserva ativa nesta carona.
+            <a href="/reservas/minhas">Ver minhas reservas</a></p>
+        <form th:if="${not jaReservou and carona.statusCarona.name() == 'CRIADA'}"
+              th:action="@{/caronas/{id}/reservas(id=${carona.id})}" method="post">
+            <button type="submit">Solicitar vaga</button>
+        </form>
     </div>
 </main>
 </body>

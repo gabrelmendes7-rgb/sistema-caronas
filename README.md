@@ -39,6 +39,17 @@ Integrantes: veja [INTEGRANTES.md](INTEGRANTES.md).
 - Perfil, veículos e troca de senha exigem login.
 - `/admin/usuarios` só abre para o perfil `ADMIN`. Um usuário comum vê "Acesso negado".
 
+### Caronas e reservas
+
+- `/caronas`: busca por destino (só caronas abertas e com saída futura). `/caronas/nova`: oferecer carona.
+- `/caronas/minhas`: caronas que eu ofereço. `/caronas/{id}`: detalhe, com as solicitações para o motorista.
+- `/reservas/minhas`: caronas que eu pedi. O motorista aceita ou recusa na tela da carona.
+- A carona precisa ter a UMC como origem ou destino. Saindo da UMC, a partida deve estar a até 1 km do campus
+  (`app.campus.*` em `application.properties`).
+- `vagasDisponiveis` fica entre 0 e `vagasTotais`: aceitar uma reserva decrementa, cancelar uma reserva aceita
+  incrementa. O banco também confere isso (`CHECK`) e a coluna `versao` evita duas aceitações simultâneas.
+- Testes das regras: `.\mvnw.cmd test` (não precisam de banco).
+
 Para promover um administrador, entre no MySQL e rode (depois faça login de novo):
 
 ```sql
