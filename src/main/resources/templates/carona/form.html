@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Oferecer carona — UMC Carona</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<main>
+    <h1>Oferecer carona</h1>
+    <p>Toda carona precisa ter a UMC (<strong th:text="${campus.nome}"></strong>) como origem ou destino.</p>
+    <div class="card">
+        <form th:action="@{/caronas}" th:object="${form}" method="post">
+            <p class="erro" th:each="erro : ${#fields.globalErrors()}" th:text="${erro}"></p>
+
+            <label>Sentido
+                <select th:field="*{sentido}">
+                    <option th:each="s : ${sentidos}" th:value="${s}" th:text="${s.descricao}"></option>
+                </select>
+            </label>
+            <span class="erro" th:errors="*{sentido}"></span>
+
+            <label>Latitude da partida
+                <input type="number" step="any" th:field="*{latitudePartida}" required>
+            </label>
+            <span class="erro" th:errors="*{latitudePartida}"></span>
+
+            <label>Longitude da partida
+                <input type="number" step="any" th:field="*{longitudePartida}" required>
+            </label>
+            <span class="erro" th:errors="*{longitudePartida}"></span>
+
+            <label>Destino (só quando a carona sai da UMC)
+                <input type="text" th:field="*{destino}" maxlength="150">
+            </label>
+            <span class="erro" th:errors="*{destino}"></span>
+
+            <label>Data e hora da saída
+                <input type="datetime-local" th:field="*{dataHoraSaida}" required>
+            </label>
+            <span class="erro" th:errors="*{dataHoraSaida}"></span>
+
+            <label>Vagas
+                <input type="number" min="1" max="6" th:field="*{vagasTotais}" required>
+            </label>
+            <span class="erro" th:errors="*{vagasTotais}"></span>
+
+            <label>Veículo
+                <select th:field="*{veiculoId}">
+                    <option value="">Selecione</option>
+                    <option th:each="v : ${veiculos}" th:value="${v.id}"
+                            th:text="${v.modelo} + ' — ' + ${v.placaFormatada}"></option>
+                </select>
+            </label>
+            <span class="erro" th:errors="*{veiculoId}"></span>
+            <p th:if="${#lists.isEmpty(veiculos)}">
+                Você ainda não tem veículo. <a href="/veiculos/novo">Cadastre um veículo</a> para oferecer carona.
+            </p>
+
+            <button type="submit">Publicar carona</button>
+        </form>
+    </div>
+    <p><a href="/caronas">Voltar</a></p>
+</main>
+</body>
+</html>

@@ -49,6 +49,12 @@ public class Usuario {
     @OneToMany(mappedBy = "proprietario")
     private List<Veiculo> veiculos = new ArrayList<>();
 
+    @OneToMany(mappedBy = "motorista")
+    private List<Carona> caronasOfertadas = new ArrayList<>();
+
+    @OneToMany(mappedBy = "passageiro")
+    private List<Reserva> reservas = new ArrayList<>();
+
     public Long getId() {
         return id;
     }
@@ -134,5 +140,21 @@ public class Usuario {
 
     public void setVeiculos(List<Veiculo> veiculos) {
         this.veiculos = veiculos;
+    }
+
+    public List<Carona> getCaronasOfertadas() {
+        return caronasOfertadas;
+    }
+
+    public void setCaronasOfertadas(List<Carona> caronasOfertadas) {
+        this.caronasOfertadas = caronasOfertadas;
+    }
+
+    public List<Reserva> getReservas() {
+        return reservas;
+    }
+
+    public void setReservas(List<Reserva> reservas) {
+        this.reservas = reservas;
     }
 }

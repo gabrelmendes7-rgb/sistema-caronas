@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Carona — UMC Carona</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header>
+    <h1>Detalhes da carona</h1>
+    <nav>
+        <a href="/caronas">Buscar caronas</a>
+        <a href="/caronas/minhas">Minhas caronas</a>
+        <form class="sair" th:action="@{/logout}" method="post">
+            <button type="submit">Sair</button>
+        </form>
+    </nav>
+</header>
+<main>
+    <p class="sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+    <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+
+    <div class="card">
+        <p>Sentido: <strong th:text="${carona.sentido.descricao}"></strong></p>
+        <p>Destino: <strong th:text="${carona.destino}"></strong></p>
+        <p>Partida (lat, long):
+            <strong th:text="${carona.latitudePartida} + ', ' + ${carona.longitudePartida}"></strong></p>
+        <p>Saída: <strong th:text="${#temporals.format(carona.dataHoraSaida, 'dd/MM/yyyy HH:mm')}"></strong></p>
+        <p>Vagas: <strong th:text="${carona.vagasDisponiveis} + ' de ' + ${carona.vagasTotais}"></strong></p>
+        <p>Status: <strong th:text="${carona.statusCarona.descricao}"></strong></p>
+        <p>Motorista: <strong th:text="${carona.motorista.nome}"></strong>
+            (avaliação <span th:text="${carona.motorista.avaliacao}"></span>)</p>
+        <p>Veículo:
+            <strong th:text="${carona.veiculo.modelo} + ', ' + ${carona.veiculo.cor} + ', ' + ${carona.veiculo.placaFormatada}"></strong></p>
+    </div>
+
+    <div th:if="${ehMotorista}">
+        <form th:if="${carona.statusCarona.name() == 'CRIADA'}"
+              th:action="@{/caronas/{id}/iniciar(id=${carona.id})}" method="post" class="sair">
+            <button type="submit">Iniciar carona</button>
+        </form>
+        <form th:if="${carona.statusCarona.name() == 'CRIADA'}"
+              th:action="@{/caronas/{id}/cancelar(id=${carona.id})}" method="post" class="sair"
+              onsubmit="return confirm('Cancelar esta carona?');">
+            <button type="submit">Cancelar carona</button>
+        </form>
+        <form th:if="${carona.statusCarona.name() == 'EM_ANDAMENTO'}"
+              th:action="@{/caronas/{id}/concluir(id=${carona.id})}" method="post" class="sair">
+            <button type="submit">Concluir carona</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

@@ -100,8 +100,12 @@ public class VeiculoController {
     @PostMapping("/veiculos/{id}/excluir")
     public String excluir(@PathVariable Long id, RedirectAttributes redirect) {
         Usuario usuario = usuarioService.usuarioLogado();
-        veiculoService.excluir(id, usuario);
-        redirect.addFlashAttribute("sucesso", "Veículo excluído.");
+        try {
+            veiculoService.excluir(id, usuario);
+            redirect.addFlashAttribute("sucesso", "Veículo excluído.");
+        } catch (RegraNegocioException e) {
+            redirect.addFlashAttribute("erro", e.getMessage());
+        }
         return "redirect:/veiculos";
     }
 }

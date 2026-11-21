@@ -9,6 +9,7 @@
 <header>
     <h1>Meus veículos</h1>
     <nav>
+        <a href="/caronas">Caronas</a>
         <a href="/perfil">Perfil</a>
         <form class="sair" th:action="@{/logout}" method="post">
             <button type="submit">Sair</button>
@@ -17,6 +18,7 @@
 </header>
 <main>
     <p class="sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+    <p class="erro" th:if="${erro}" th:text="${erro}"></p>
     <p><a class="botao" href="/veiculos/novo">Novo veículo</a></p>
 
     <div class="card" th:if="${#lists.isEmpty(veiculos)}">

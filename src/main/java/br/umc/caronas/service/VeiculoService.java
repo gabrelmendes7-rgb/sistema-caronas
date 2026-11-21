@@ -4,6 +4,7 @@ import br.umc.caronas.dto.VeiculoForm;
 import br.umc.caronas.exception.RegraNegocioException;
 import br.umc.caronas.model.Usuario;
 import br.umc.caronas.model.Veiculo;
+import br.umc.caronas.repository.CaronaRepository;
 import br.umc.caronas.repository.VeiculoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,9 +19,11 @@ import static org.springframework.http.HttpStatus.NOT_FOUND;
 public class VeiculoService {
 
     private final VeiculoRepository veiculos;
+    private final CaronaRepository caronas;
 
-    public VeiculoService(VeiculoRepository veiculos) {
+    public VeiculoService(VeiculoRepository veiculos, CaronaRepository caronas) {
         this.veiculos = veiculos;
+        this.caronas = caronas;
     }
 
     @Transactional(readOnly = true)
@@ -64,6 +67,9 @@ public class VeiculoService {
     @Transactional
     public void excluir(Long id, Usuario proprietario) {
         Veiculo veiculo = buscarDoProprietario(id, proprietario);
+        if (caronas.existsByVeiculo(veiculo)) {
+            throw new RegraNegocioException("Este veículo já foi usado em caronas e não pode ser excluído");
+        }
         veiculos.delete(veiculo);
     }
 

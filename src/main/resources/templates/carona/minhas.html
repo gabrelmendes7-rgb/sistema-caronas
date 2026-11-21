@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Minhas caronas — UMC Carona</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header>
+    <h1>Minhas caronas</h1>
+    <nav>
+        <a href="/caronas">Buscar caronas</a>
+        <a href="/caronas/nova">Oferecer carona</a>
+        <form class="sair" th:action="@{/logout}" method="post">
+            <button type="submit">Sair</button>
+        </form>
+    </nav>
+</header>
+<main>
+    <div class="card" th:if="${#lists.isEmpty(caronas)}">
+        <p>Você ainda não ofereceu nenhuma carona.</p>
+    </div>
+
+    <table th:if="${not #lists.isEmpty(caronas)}">
+        <thead>
+        <tr>
+            <th>Saída</th>
+            <th>Destino</th>
+            <th>Vagas</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="carona : ${caronas}">
+            <td th:text="${#temporals.format(carona.dataHoraSaida, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${carona.destino}"></td>
+            <td th:text="${carona.vagasDisponiveis} + ' de ' + ${carona.vagasTotais}"></td>
+            <td th:text="${carona.statusCarona.descricao}"></td>
+            <td class="acoes"><a th:href="@{/caronas/{id}(id=${carona.id})}">Ver detalhes</a></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
