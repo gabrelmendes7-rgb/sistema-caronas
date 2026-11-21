@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Criar conta')}"></head>
-<body class="auth-body">
-<div class="auth-shell">
-    <section class="auth-hero" th:replace="~{fragments/layout :: auth-hero}"></section>
-    <section class="auth-painel" style="width:min(520px,100%);overflow-y:auto;max-height:100vh;">
+<body class="auth-body auth-body--cadastro">
+<div class="auth-shell auth-shell--cadastro">
+    <div th:replace="~{fragments/layout :: auth-hero}"></div>
+    <section class="auth-painel auth-painel--longo">
         <p class="auth-link-topo">Já tem conta? <a th:href="@{/login}">Entrar</a></p>
         <h2>Criar conta</h2>
         <p class="subtitulo">Use seu RA da UMC para se cadastrar</p>

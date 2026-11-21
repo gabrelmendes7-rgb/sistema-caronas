@@ -2,8 +2,8 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Entrar')}"></head>
 <body class="auth-body">
-<div class="auth-shell">
-    <section class="auth-hero" th:replace="~{fragments/layout :: auth-hero}"></section>
+<div class="auth-shell auth-shell--login">
+    <div th:replace="~{fragments/layout :: auth-hero}"></div>
     <section class="auth-painel">
         <p class="auth-link-topo">Ainda não tem conta? <a th:href="@{/cadastro}">Cadastre-se</a></p>
         <h2>Bem-vindo(a) de volta</h2>
