@@ -1,34 +1,32 @@
 <!doctype html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <title>Caronas — UMC Carona</title>
-    <link rel="stylesheet" href="/css/app.css">
-</head>
-<body>
-<header>
-    <h1>Caronas disponíveis</h1>
-    <nav>
-        <a href="/caronas/nova">Oferecer carona</a>
-        <a href="/caronas/minhas">Minhas caronas</a>
-        <a href="/reservas/minhas">Minhas reservas</a>
-        <a href="/veiculos">Veículos</a>
-        <a href="/perfil">Perfil</a>
-        <form class="sair" th:action="@{/logout}" method="post">
-            <button type="submit">Sair</button>
-        </form>
-    </nav>
-</header>
-<main>
-    <form th:action="@{/caronas}" method="get">
-        <label>Buscar por destino
-            <input type="text" name="destino" th:value="${destino}" maxlength="150">
-        </label>
-        <button type="submit">Buscar</button>
-    </form>
+<head th:replace="~{fragments/layout :: head('Buscar caronas')}"></head>
+<body class="app-shell">
+<aside th:replace="~{fragments/layout :: sidebar}"></aside>
+<main class="conteudo">
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+    <div class="topo-pagina">
+        <div>
+            <h1>Caronas disponíveis</h1>
+            <p class="subtitulo">Viagens abertas com saída futura</p>
+        </div>
+        <a class="btn btn-primario" style="width:auto;margin:0;" th:href="@{/caronas/nova}">Oferecer carona</a>
+    </div>
 
-    <div class="card" th:if="${#lists.isEmpty(caronas)}">
+    <div class="card" style="margin-bottom:20px;">
+        <form th:action="@{/caronas}" method="get">
+            <div class="campo" style="margin-bottom:0;">
+                <label for="destino">Buscar por destino</label>
+                <input type="text" id="destino" name="destino" th:value="${destino}" maxlength="150"
+                       placeholder="Ex.: Mogi das Cruzes, UMC...">
+            </div>
+            <button type="submit" class="btn btn-primario" style="width:auto;margin-top:16px;">Buscar</button>
+        </form>
+    </div>
+
+    <div class="card vazio" th:if="${#lists.isEmpty(caronas)}">
         <p>Nenhuma carona disponível no momento.</p>
+        <p><a th:href="@{/caronas/nova}">Seja o primeiro a oferecer uma carona</a></p>
     </div>
 
     <table th:if="${not #lists.isEmpty(caronas)}">

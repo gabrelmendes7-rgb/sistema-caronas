@@ -1,24 +1,21 @@
 <!doctype html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <title>Minhas caronas — UMC Carona</title>
-    <link rel="stylesheet" href="/css/app.css">
-</head>
-<body>
-<header>
-    <h1>Minhas caronas</h1>
-    <nav>
-        <a href="/caronas">Buscar caronas</a>
-        <a href="/caronas/nova">Oferecer carona</a>
-        <form class="sair" th:action="@{/logout}" method="post">
-            <button type="submit">Sair</button>
-        </form>
-    </nav>
-</header>
-<main>
-    <div class="card" th:if="${#lists.isEmpty(caronas)}">
+<head th:replace="~{fragments/layout :: head('Minhas caronas')}"></head>
+<body class="app-shell">
+<aside th:replace="~{fragments/layout :: sidebar}"></aside>
+<main class="conteudo">
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+    <div class="topo-pagina">
+        <div>
+            <h1>Minhas caronas</h1>
+            <p class="subtitulo">Viagens que você publicou como motorista</p>
+        </div>
+        <a class="btn btn-primario" style="width:auto;margin:0;" th:href="@{/caronas/nova}">Nova carona</a>
+    </div>
+
+    <div class="card vazio" th:if="${#lists.isEmpty(caronas)}">
         <p>Você ainda não ofereceu nenhuma carona.</p>
+        <p><a th:href="@{/caronas/nova}">Publicar a primeira carona</a></p>
     </div>
 
     <table th:if="${not #lists.isEmpty(caronas)}">

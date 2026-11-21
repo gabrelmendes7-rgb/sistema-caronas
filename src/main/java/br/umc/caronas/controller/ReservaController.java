@@ -41,6 +41,7 @@ public class ReservaController {
     @GetMapping("/reservas/minhas")
     public String minhas(Model model) {
         Usuario usuario = usuarioService.usuarioLogado();
+        model.addAttribute("menuAtivo", "reservas");
         model.addAttribute("reservas", reservaService.listarDoPassageiro(usuario));
         return "reserva/minhas";
     }

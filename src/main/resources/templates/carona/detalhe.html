@@ -1,26 +1,19 @@
 <!doctype html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <title>Carona — UMC Carona</title>
-    <link rel="stylesheet" href="/css/app.css">
-</head>
-<body>
-<header>
-    <h1>Detalhes da carona</h1>
-    <nav>
-        <a href="/caronas">Buscar caronas</a>
-        <a href="/caronas/minhas">Minhas caronas</a>
-        <form class="sair" th:action="@{/logout}" method="post">
-            <button type="submit">Sair</button>
-        </form>
-    </nav>
-</header>
-<main>
-    <p class="sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
-    <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+<head th:replace="~{fragments/layout :: head('Detalhes da carona')}"></head>
+<body class="app-shell">
+<aside th:replace="~{fragments/layout :: sidebar}"></aside>
+<main class="conteudo">
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+    <div class="topo-pagina">
+        <div>
+            <h1>Detalhes da carona</h1>
+            <p class="subtitulo" th:text="${#temporals.format(carona.dataHoraSaida, 'dd/MM/yyyy HH:mm')} + ' · ' + ${carona.destino}"></p>
+        </div>
+        <a class="btn btn-secundario" style="width:auto;margin:0;" th:href="@{/caronas}">Voltar à lista</a>
+    </div>
 
-    <div class="card">
+    <div class="card" style="margin-bottom:20px;">
         <p>Sentido: <strong th:text="${carona.sentido.descricao}"></strong></p>
         <p>Destino: <strong th:text="${carona.destino}"></strong></p>
         <p>Partida (lat, long):
@@ -34,22 +27,24 @@
             <strong th:text="${carona.veiculo.modelo} + ', ' + ${carona.veiculo.cor} + ', ' + ${carona.veiculo.placaFormatada}"></strong></p>
     </div>
 
-    <div th:if="${ehMotorista}">
-        <form th:if="${carona.statusCarona.name() == 'CRIADA'}"
-              th:action="@{/caronas/{id}/iniciar(id=${carona.id})}" method="post" class="sair">
-            <button type="submit">Iniciar carona</button>
-        </form>
-        <form th:if="${carona.statusCarona.name() == 'CRIADA'}"
-              th:action="@{/caronas/{id}/cancelar(id=${carona.id})}" method="post" class="sair"
-              onsubmit="return confirm('Cancelar esta carona?');">
-            <button type="submit">Cancelar carona</button>
-        </form>
-        <form th:if="${carona.statusCarona.name() == 'EM_ANDAMENTO'}"
-              th:action="@{/caronas/{id}/concluir(id=${carona.id})}" method="post" class="sair">
-            <button type="submit">Concluir carona</button>
-        </form>
+    <div th:if="${ehMotorista}" class="card" style="margin-bottom:20px;">
+        <div class="acoes" style="margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+            <form th:if="${carona.statusCarona.name() == 'CRIADA'}"
+                  th:action="@{/caronas/{id}/iniciar(id=${carona.id})}" method="post">
+                <button type="submit" class="btn btn-primario" style="width:auto;">Iniciar carona</button>
+            </form>
+            <form th:if="${carona.statusCarona.name() == 'CRIADA'}"
+                  th:action="@{/caronas/{id}/cancelar(id=${carona.id})}" method="post"
+                  onsubmit="return confirm('Cancelar esta carona?');">
+                <button type="submit" class="btn btn-perigo" style="width:auto;">Cancelar carona</button>
+            </form>
+            <form th:if="${carona.statusCarona.name() == 'EM_ANDAMENTO'}"
+                  th:action="@{/caronas/{id}/concluir(id=${carona.id})}" method="post">
+                <button type="submit" class="btn btn-primario" style="width:auto;">Concluir carona</button>
+            </form>
+        </div>
 
-        <h2>Solicitações</h2>
+        <h2 style="margin-top:0;">Solicitações</h2>
         <p th:if="${#lists.isEmpty(reservas)}">Ninguém pediu esta carona ainda.</p>
         <table th:if="${not #lists.isEmpty(reservas)}">
             <thead>
@@ -67,12 +62,12 @@
                 <td th:text="${reserva.statusReserva.descricao}"></td>
                 <td class="acoes">
                     <form th:if="${reserva.statusReserva.name() == 'PENDENTE'}"
-                          th:action="@{/reservas/{id}/aceitar(id=${reserva.id})}" method="post" class="sair">
-                        <button type="submit">Aceitar</button>
+                          th:action="@{/reservas/{id}/aceitar(id=${reserva.id})}" method="post">
+                        <button type="submit" class="btn btn-primario" style="width:auto;">Aceitar</button>
                     </form>
                     <form th:if="${reserva.statusReserva.name() == 'PENDENTE'}"
-                          th:action="@{/reservas/{id}/recusar(id=${reserva.id})}" method="post" class="sair">
-                        <button type="submit">Recusar</button>
+                          th:action="@{/reservas/{id}/recusar(id=${reserva.id})}" method="post">
+                        <button type="submit" class="btn btn-secundario" style="width:auto;">Recusar</button>
                     </form>
                 </td>
             </tr>
@@ -80,12 +75,12 @@
         </table>
     </div>
 
-    <div th:unless="${ehMotorista}">
+    <div th:unless="${ehMotorista}" class="card">
         <p th:if="${jaReservou}">Você já tem uma reserva ativa nesta carona.
-            <a href="/reservas/minhas">Ver minhas reservas</a></p>
+            <a th:href="@{/reservas/minhas}">Ver minhas reservas</a></p>
         <form th:if="${not jaReservou and carona.statusCarona.name() == 'CRIADA'}"
               th:action="@{/caronas/{id}/reservas(id=${carona.id})}" method="post">
-            <button type="submit">Solicitar vaga</button>
+            <button type="submit" class="btn btn-primario" style="width:auto;">Solicitar vaga</button>
         </form>
     </div>
 </main>

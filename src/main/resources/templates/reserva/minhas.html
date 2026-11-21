@@ -1,27 +1,21 @@
 <!doctype html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <title>Minhas reservas — UMC Carona</title>
-    <link rel="stylesheet" href="/css/app.css">
-</head>
-<body>
-<header>
-    <h1>Minhas reservas</h1>
-    <nav>
-        <a href="/caronas">Buscar caronas</a>
-        <a href="/caronas/minhas">Minhas caronas</a>
-        <form class="sair" th:action="@{/logout}" method="post">
-            <button type="submit">Sair</button>
-        </form>
-    </nav>
-</header>
-<main>
-    <p class="sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
-    <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+<head th:replace="~{fragments/layout :: head('Minhas reservas')}"></head>
+<body class="app-shell">
+<aside th:replace="~{fragments/layout :: sidebar}"></aside>
+<main class="conteudo">
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+    <div class="topo-pagina">
+        <div>
+            <h1>Minhas reservas</h1>
+            <p class="subtitulo">Pedidos que você fez como passageiro</p>
+        </div>
+        <a class="btn btn-primario" style="width:auto;margin:0;" th:href="@{/caronas}">Buscar carona</a>
+    </div>
 
-    <div class="card" th:if="${#lists.isEmpty(reservas)}">
+    <div class="card vazio" th:if="${#lists.isEmpty(reservas)}">
         <p>Você ainda não pediu nenhuma carona.</p>
+        <p><a th:href="@{/caronas}">Ver caronas disponíveis</a></p>
     </div>
 
     <table th:if="${not #lists.isEmpty(reservas)}">
@@ -43,9 +37,9 @@
             <td class="acoes">
                 <a th:href="@{/caronas/{id}(id=${reserva.carona.id})}">Ver carona</a>
                 <form th:if="${reserva.statusReserva.name() == 'PENDENTE' or reserva.statusReserva.name() == 'ACEITA'}"
-                      th:action="@{/reservas/{id}/cancelar(id=${reserva.id})}" method="post" class="sair"
+                      th:action="@{/reservas/{id}/cancelar(id=${reserva.id})}" method="post"
                       onsubmit="return confirm('Cancelar esta reserva?');">
-                    <button type="submit">Cancelar</button>
+                    <button type="submit" class="btn btn-perigo" style="width:auto;">Cancelar</button>
                 </form>
             </td>
         </tr>

@@ -45,6 +45,7 @@ public class CaronaController {
     @GetMapping("/caronas")
     public String buscar(@RequestParam(required = false) String destino, Model model) {
         usuarioService.usuarioLogado();
+        model.addAttribute("menuAtivo", "caronas");
         model.addAttribute("caronas", caronaService.buscarDisponiveis(destino));
         model.addAttribute("destino", destino);
         return "carona/lista";
@@ -57,6 +58,7 @@ public class CaronaController {
         form.setSentido(SentidoCarona.PARA_UMC);
         form.setVagasTotais(3);
         prepararFormulario(model, usuario);
+        model.addAttribute("menuAtivo", "oferecer");
         model.addAttribute("form", form);
         return "carona/form";
     }
@@ -77,12 +79,14 @@ public class CaronaController {
             }
         }
         prepararFormulario(model, usuario);
+        model.addAttribute("menuAtivo", "oferecer");
         return "carona/form";
     }
 
     @GetMapping("/caronas/minhas")
     public String minhas(Model model) {
         Usuario usuario = usuarioService.usuarioLogado();
+        model.addAttribute("menuAtivo", "minhas-caronas");
         model.addAttribute("caronas", caronaService.listarDoMotorista(usuario));
         return "carona/minhas";
     }
@@ -92,6 +96,7 @@ public class CaronaController {
         Usuario usuario = usuarioService.usuarioLogado();
         Carona carona = caronaService.buscar(id);
         boolean ehMotorista = carona.getMotorista().getId().equals(usuario.getId());
+        model.addAttribute("menuAtivo", ehMotorista ? "minhas-caronas" : "caronas");
         model.addAttribute("carona", carona);
         model.addAttribute("ehMotorista", ehMotorista);
         if (ehMotorista) {
