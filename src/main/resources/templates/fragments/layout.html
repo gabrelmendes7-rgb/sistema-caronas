@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:fragment="head(titulo)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' — UMC Carona'">UMC Carona</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body th:fragment="body-app" class="app-shell">
+<th:block th:replace="~{this :: sidebar}"></th:block>
+<main class="conteudo" th:fragment="conteudo">
+    <th:block th:replace="~{this :: alertas}"></th:block>
+</main>
+</body>
+
+<aside class="sidebar" th:fragment="sidebar">
+    <div class="marca">
+        <span class="marca-icone">🚗</span>
+        <span class="marca-texto">UMC Carona</span>
+    </div>
+    <ul class="menu">
+        <li><a th:href="@{/caronas}" th:classappend="${menuAtivo == 'caronas'} ? 'ativo'">Buscar caronas</a></li>
+        <li><a th:href="@{/caronas/nova}" th:classappend="${menuAtivo == 'oferecer'} ? 'ativo'">Oferecer carona</a></li>
+        <li><a th:href="@{/caronas/minhas}" th:classappend="${menuAtivo == 'minhas-caronas'} ? 'ativo'">Minhas caronas</a></li>
+        <li><a th:href="@{/reservas/minhas}" th:classappend="${menuAtivo == 'reservas'} ? 'ativo'">Minhas reservas</a></li>
+        <li><a th:href="@{/veiculos}" th:classappend="${menuAtivo == 'veiculos'} ? 'ativo'">Meus veículos</a></li>
+        <li><a th:href="@{/perfil}" th:classappend="${menuAtivo == 'perfil'} ? 'ativo'">Meu perfil</a></li>
+        <li>
+            <form th:action="@{/logout}" method="post" class="form-sair">
+                <button type="submit" class="sair-link">Sair</button>
+            </form>
+        </li>
+    </ul>
+</aside>
+
+<div th:fragment="alertas">
+    <p class="alerta-sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+    <p class="alerta-erro" th:if="${erro}" th:text="${erro}"></p>
+</div>
+
+<div th:fragment="auth-hero">
+    <div class="marca">
+        <span class="marca-icone">🚗</span>
+        <span class="marca-texto">UMC Carona</span>
+    </div>
+    <div>
+        <h1>Conectando estudantes pelo mesmo caminho</h1>
+        <p>Caronas entre alunos da UMC, com origem ou destino no campus de Mogi das Cruzes.</p>
+        <div class="auth-beneficios">
+            <div class="auth-beneficio">Mais economia ao dividir os custos da viagem</div>
+            <div class="auth-beneficio">Mais praticidade no dia a dia na universidade</div>
+            <div class="auth-beneficio">Cadastro com RA: só quem estuda na UMC</div>
+        </div>
+    </div>
+    <p style="font-size:0.85rem; opacity:0.8;">Universidade de Mogi das Cruzes</p>
+</div>

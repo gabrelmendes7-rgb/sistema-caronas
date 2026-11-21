@@ -1,56 +1,65 @@
 <!doctype html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <title>Cadastro — UMC Carona</title>
-    <link rel="stylesheet" href="/css/app.css">
-</head>
-<body>
-<main>
-    <h1>Criar conta</h1>
-    <div class="card">
+<head th:replace="~{fragments/layout :: head('Criar conta')}"></head>
+<body class="auth-body">
+<div class="auth-shell">
+    <section class="auth-hero" th:replace="~{fragments/layout :: auth-hero}"></section>
+    <section class="auth-painel" style="width:min(520px,100%);overflow-y:auto;max-height:100vh;">
+        <p class="auth-link-topo">Já tem conta? <a th:href="@{/login}">Entrar</a></p>
+        <h2>Criar conta</h2>
+        <p class="subtitulo">Use seu RA da UMC para se cadastrar</p>
+
         <form th:action="@{/cadastro}" th:object="${form}" method="post">
-            <p class="erro" th:if="${#fields.hasGlobalErrors()}" th:each="erro : ${#fields.globalErrors()}" th:text="${erro}"></p>
+            <p class="alerta-erro" th:each="erro : ${#fields.globalErrors()}" th:text="${erro}"></p>
 
-            <label>Nome
-                <input type="text" th:field="*{nome}" required>
-            </label>
-            <span class="erro" th:errors="*{nome}"></span>
+            <div class="campo">
+                <label class="obrigatorio" for="nome">Nome completo</label>
+                <input type="text" id="nome" th:field="*{nome}" required maxlength="100">
+                <span class="erro" th:errors="*{nome}"></span>
+            </div>
 
-            <label>E-mail
-                <input type="email" th:field="*{email}" required>
-            </label>
-            <span class="erro" th:errors="*{email}"></span>
+            <div class="campo">
+                <label class="obrigatorio" for="email">E-mail</label>
+                <input type="email" id="email" th:field="*{email}" required maxlength="120">
+                <span class="erro" th:errors="*{email}"></span>
+            </div>
 
-            <label>RA
-                <input type="text" th:field="*{ra}" inputmode="numeric" required>
-            </label>
-            <span class="erro" th:errors="*{ra}"></span>
+            <div class="campo">
+                <label class="obrigatorio" for="ra">RA (matrícula)</label>
+                <input type="text" id="ra" th:field="*{ra}" inputmode="numeric" required maxlength="12"
+                       placeholder="Somente números">
+                <span class="erro" th:errors="*{ra}"></span>
+            </div>
 
-            <label>CPF
-                <input type="text" th:field="*{cpf}" required>
-            </label>
-            <span class="erro" th:errors="*{cpf}"></span>
+            <div class="campo">
+                <label class="obrigatorio" for="cpf">CPF</label>
+                <input type="text" id="cpf" th:field="*{cpf}" required maxlength="14"
+                       placeholder="000.000.000-00">
+                <span class="erro" th:errors="*{cpf}"></span>
+            </div>
 
-            <label>Curso
-                <input type="text" th:field="*{curso}" required>
-            </label>
-            <span class="erro" th:errors="*{curso}"></span>
+            <div class="campo">
+                <label class="obrigatorio" for="curso">Curso</label>
+                <input type="text" id="curso" th:field="*{curso}" required maxlength="100"
+                       placeholder="Ex.: Análise e Desenvolvimento de Sistemas">
+                <span class="erro" th:errors="*{curso}"></span>
+            </div>
 
-            <label>Senha
-                <input type="password" th:field="*{senha}" required>
-            </label>
-            <span class="erro" th:errors="*{senha}"></span>
+            <div class="campo">
+                <label class="obrigatorio" for="senha">Senha</label>
+                <input type="password" id="senha" th:field="*{senha}" required minlength="8" maxlength="50">
+                <span class="erro" th:errors="*{senha}"></span>
+            </div>
 
-            <label>Confirmar senha
-                <input type="password" th:field="*{confirmarSenha}" required>
-            </label>
-            <span class="erro" th:errors="*{confirmarSenha}"></span>
+            <div class="campo">
+                <label class="obrigatorio" for="confirmarSenha">Confirmar senha</label>
+                <input type="password" id="confirmarSenha" th:field="*{confirmarSenha}" required>
+                <span class="erro" th:errors="*{confirmarSenha}"></span>
+            </div>
 
-            <button type="submit">Cadastrar</button>
+            <button type="submit" class="btn btn-primario">Cadastrar</button>
         </form>
-    </div>
-    <p><a href="/">Voltar</a></p>
-</main>
+    </section>
+</div>
 </body>
 </html>

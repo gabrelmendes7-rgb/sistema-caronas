@@ -1,28 +1,31 @@
 <!doctype html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <title>Entrar — UMC Carona</title>
-    <link rel="stylesheet" href="/css/app.css">
-</head>
-<body>
-<main>
-    <h1>Entrar</h1>
-    <p class="sucesso" th:if="${param.cadastro}">Conta criada. Entre com seu e-mail e sua senha.</p>
-    <p class="sucesso" th:if="${param.logout}">Você saiu da sua conta.</p>
-    <p class="erro" th:if="${param.error}">E-mail ou senha incorretos.</p>
-    <div class="card">
-        <form th:action="@{/login}" method="post">
-            <label>E-mail
-                <input type="email" name="username" required autofocus>
-            </label>
-            <label>Senha
-                <input type="password" name="password" required>
-            </label>
-            <button type="submit">Entrar</button>
+<head th:replace="~{fragments/layout :: head('Entrar')}"></head>
+<body class="auth-body">
+<div class="auth-shell">
+    <section class="auth-hero" th:replace="~{fragments/layout :: auth-hero}"></section>
+    <section class="auth-painel">
+        <p class="auth-link-topo">Ainda não tem conta? <a th:href="@{/cadastro}">Cadastre-se</a></p>
+        <h2>Bem-vindo(a) de volta</h2>
+        <p class="subtitulo">Entre com seu e-mail e senha cadastrados</p>
+
+        <p class="alerta-sucesso" th:if="${param.cadastro}">Conta criada. Agora é só entrar.</p>
+        <p class="alerta-sucesso" th:if="${param.logout}">Você saiu da sua conta.</p>
+        <p class="alerta-erro" th:if="${param.error}">E-mail ou senha incorretos.</p>
+
+        <form class="card" style="box-shadow:none;border:none;padding:0;" th:action="@{/login}" method="post">
+            <div class="campo">
+                <label class="obrigatorio" for="username">E-mail</label>
+                <input type="email" id="username" name="username" required autofocus
+                       placeholder="seu.email@exemplo.com">
+            </div>
+            <div class="campo">
+                <label class="obrigatorio" for="password">Senha</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primario">Entrar</button>
         </form>
-    </div>
-    <p><a href="/cadastro">Criar conta</a></p>
-</main>
+    </section>
+</div>
 </body>
 </html>
