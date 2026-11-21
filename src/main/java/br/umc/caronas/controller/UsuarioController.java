@@ -62,6 +62,7 @@ public class UsuarioController {
         PerfilForm form = new PerfilForm();
         form.setNome(usuario.getNome());
         form.setCurso(usuario.getCurso());
+        model.addAttribute("menuAtivo", "perfil");
         model.addAttribute("form", form);
         model.addAttribute("usuario", usuario);
         return "perfil";
@@ -82,6 +83,7 @@ public class UsuarioController {
             result.rejectValue("senhaAtual", "incorreta", "Senha atual incorreta");
         }
         if (result.hasErrors()) {
+            model.addAttribute("menuAtivo", "perfil");
             model.addAttribute("usuario", usuario);
             return "perfil";
         }

@@ -30,6 +30,7 @@ public class VeiculoController {
     @GetMapping("/veiculos")
     public String listar(Model model) {
         Usuario usuario = usuarioService.usuarioLogado();
+        model.addAttribute("menuAtivo", "veiculos");
         model.addAttribute("veiculos", veiculoService.listarDo(usuario));
         return "veiculo/lista";
     }
@@ -37,6 +38,7 @@ public class VeiculoController {
     @GetMapping("/veiculos/novo")
     public String novo(Model model) {
         usuarioService.usuarioLogado();
+        model.addAttribute("menuAtivo", "veiculos");
         model.addAttribute("form", new VeiculoForm());
         model.addAttribute("titulo", "Novo veículo");
         return "veiculo/form";
@@ -49,6 +51,7 @@ public class VeiculoController {
                         RedirectAttributes redirect) {
         Usuario usuario = usuarioService.usuarioLogado();
         if (result.hasErrors()) {
+            model.addAttribute("menuAtivo", "veiculos");
             model.addAttribute("titulo", "Novo veículo");
             return "veiculo/form";
         }
@@ -56,6 +59,7 @@ public class VeiculoController {
             veiculoService.cadastrar(form, usuario);
         } catch (RegraNegocioException e) {
             result.rejectValue("placa", "duplicada", e.getMessage());
+            model.addAttribute("menuAtivo", "veiculos");
             model.addAttribute("titulo", "Novo veículo");
             return "veiculo/form";
         }
@@ -67,6 +71,7 @@ public class VeiculoController {
     public String editar(@PathVariable Long id, Model model) {
         Usuario usuario = usuarioService.usuarioLogado();
         Veiculo veiculo = veiculoService.buscarDoProprietario(id, usuario);
+        model.addAttribute("menuAtivo", "veiculos");
         model.addAttribute("form", veiculoService.paraFormulario(veiculo));
         model.addAttribute("titulo", "Editar veículo");
         model.addAttribute("veiculoId", id);
@@ -81,6 +86,7 @@ public class VeiculoController {
                             RedirectAttributes redirect) {
         Usuario usuario = usuarioService.usuarioLogado();
         if (result.hasErrors()) {
+            model.addAttribute("menuAtivo", "veiculos");
             model.addAttribute("titulo", "Editar veículo");
             model.addAttribute("veiculoId", id);
             return "veiculo/form";
@@ -89,6 +95,7 @@ public class VeiculoController {
             veiculoService.atualizar(id, form, usuario);
         } catch (RegraNegocioException e) {
             result.rejectValue("placa", "duplicada", e.getMessage());
+            model.addAttribute("menuAtivo", "veiculos");
             model.addAttribute("titulo", "Editar veículo");
             model.addAttribute("veiculoId", id);
             return "veiculo/form";

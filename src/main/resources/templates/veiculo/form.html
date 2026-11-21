@@ -1,35 +1,42 @@
 <!doctype html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <title th:text="${titulo}">Veículo — UMC Carona</title>
-    <link rel="stylesheet" href="/css/app.css">
-</head>
-<body>
-<main>
-    <h1 th:text="${titulo}">Veículo</h1>
+<head th:replace="~{fragments/layout :: head(${titulo})}"></head>
+<body class="app-shell">
+<aside th:replace="~{fragments/layout :: sidebar}"></aside>
+<main class="conteudo">
+    <div class="topo-pagina">
+        <div>
+            <h1 th:text="${titulo}">Veículo</h1>
+            <p class="subtitulo">Dados do carro que você oferece nas caronas</p>
+        </div>
+    </div>
+
     <div class="card">
         <form th:action="${veiculoId == null} ? @{/veiculos} : @{/veiculos/{id}(id=${veiculoId})}"
               th:object="${form}" method="post">
-            <label>Modelo
-                <input type="text" th:field="*{modelo}" required>
-            </label>
-            <span class="erro" th:errors="*{modelo}"></span>
+            <div class="campo">
+                <label class="obrigatorio" for="modelo">Modelo</label>
+                <input type="text" id="modelo" th:field="*{modelo}" required maxlength="60">
+                <span class="erro" th:errors="*{modelo}"></span>
+            </div>
 
-            <label>Cor
-                <input type="text" th:field="*{cor}" required>
-            </label>
-            <span class="erro" th:errors="*{cor}"></span>
+            <div class="campo">
+                <label class="obrigatorio" for="cor">Cor</label>
+                <input type="text" id="cor" th:field="*{cor}" required maxlength="30">
+                <span class="erro" th:errors="*{cor}"></span>
+            </div>
 
-            <label>Placa
-                <input type="text" th:field="*{placa}" required>
-            </label>
-            <span class="erro" th:errors="*{placa}"></span>
+            <div class="campo">
+                <label class="obrigatorio" for="placa">Placa</label>
+                <input type="text" id="placa" th:field="*{placa}" required maxlength="8"
+                       placeholder="ABC-1234 ou ABC1D23">
+                <span class="erro" th:errors="*{placa}"></span>
+            </div>
 
-            <button type="submit">Salvar</button>
+            <button type="submit" class="btn btn-primario" style="width:auto;">Salvar</button>
+            <a class="btn btn-secundario" style="margin-left:8px;" th:href="@{/veiculos}">Cancelar</a>
         </form>
     </div>
-    <p><a href="/veiculos">Voltar</a></p>
 </main>
 </body>
 </html>

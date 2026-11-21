@@ -1,15 +1,14 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-    <meta charset="utf-8">
-    <title>Acesso negado — UMC Carona</title>
-    <link rel="stylesheet" href="/css/app.css">
-</head>
-<body>
-<main>
-    <h1>Acesso negado</h1>
-    <p>Sua conta não tem permissão para abrir esta página.</p>
-    <p><a href="/veiculos">Voltar</a></p>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Acesso negado')}"></head>
+<body class="app-shell">
+<aside th:replace="~{fragments/layout :: sidebar}"></aside>
+<main class="conteudo">
+    <div class="card">
+        <h1>Acesso negado</h1>
+        <p class="subtitulo">Sua conta não tem permissão para abrir esta página.</p>
+        <a class="btn btn-primario" style="width:auto;display:inline-block;" th:href="@{/caronas}">Voltar ao início</a>
+    </div>
 </main>
 </body>
 </html>
