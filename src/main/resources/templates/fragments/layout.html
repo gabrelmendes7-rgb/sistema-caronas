@@ -9,6 +9,15 @@
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 
+<head th:fragment="head-mapa(titulo)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' — UMC Carona'">UMC Carona</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+
 <body th:fragment="body-app" class="app-shell">
 <th:block th:replace="~{this :: sidebar}"></th:block>
 <main class="conteudo" th:fragment="conteudo">
@@ -22,6 +31,7 @@
         <span class="marca-texto">UMC Carona</span>
     </div>
     <ul class="menu">
+        <li><a th:href="@{/painel}" th:classappend="${menuAtivo == 'inicio'} ? 'ativo'">Início</a></li>
         <li><a th:href="@{/caronas}" th:classappend="${menuAtivo == 'caronas'} ? 'ativo'">Buscar caronas</a></li>
         <li><a th:href="@{/caronas/nova}" th:classappend="${menuAtivo == 'oferecer'} ? 'ativo'">Oferecer carona</a></li>
         <li><a th:href="@{/caronas/minhas}" th:classappend="${menuAtivo == 'minhas-caronas'} ? 'ativo'">Minhas caronas</a></li>

@@ -21,6 +21,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.LocalDate;
+
 @Controller
 public class CaronaController {
 
@@ -57,6 +59,9 @@ public class CaronaController {
         CaronaForm form = new CaronaForm();
         form.setSentido(SentidoCarona.PARA_UMC);
         form.setVagasTotais(3);
+        var campus = campusService.getCampus();
+        form.setLatitudePartida(campus.latitude());
+        form.setLongitudePartida(campus.longitude());
         prepararFormulario(model, usuario);
         model.addAttribute("menuAtivo", "oferecer");
         model.addAttribute("form", form);
@@ -97,6 +102,7 @@ public class CaronaController {
         Carona carona = caronaService.buscar(id);
         boolean ehMotorista = carona.getMotorista().getId().equals(usuario.getId());
         model.addAttribute("menuAtivo", ehMotorista ? "minhas-caronas" : "caronas");
+        model.addAttribute("campus", campusService.getCampus());
         model.addAttribute("carona", carona);
         model.addAttribute("ehMotorista", ehMotorista);
         if (ehMotorista) {
@@ -136,6 +142,11 @@ public class CaronaController {
     }
 
     private void prepararFormulario(Model model, Usuario usuario) {
+        LocalDate hoje = LocalDate.now();
+        LocalDate limite = hoje.plusDays(15);
+        model.addAttribute("anoAtual", hoje.getYear());
+        model.addAttribute("anoMaximo", limite.getYear());
+        model.addAttribute("dataLimiteSaida", limite);
         model.addAttribute("veiculos", veiculoService.listarDo(usuario));
         model.addAttribute("sentidos", SentidoCarona.values());
         model.addAttribute("campus", campusService.getCampus());

@@ -10,17 +10,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class CampusServiceTest {
 
     private final CampusService service =
-            new CampusService(new CampusProperties("UMC - Campus Mogi das Cruzes", -23.5217, -46.1886, 1000));
+            new CampusService(new CampusProperties(
+                    "UMC - Universidade de Mogi das Cruzes (Campus Sede)", -23.516962, -46.182685, 1000));
 
     @Test
     void oProprioCampusEstaDentroDoRaio() {
-        assertTrue(service.estaNoCampus(-23.5217, -46.1886));
+        assertTrue(service.estaNoCampus(-23.516962, -46.182685));
     }
 
     @Test
     void pontoPertoDoCampusEstaDentroDoRaio() {
-        // cerca de 400 m ao norte
-        assertTrue(service.estaNoCampus(-23.5181, -46.1886));
+        // Estação Estudantes (CPTM), ao lado do campus
+        assertTrue(service.estaNoCampus(-23.515338, -46.184004));
     }
 
     @Test

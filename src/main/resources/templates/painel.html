@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Início')}"></head>
+<body class="app-shell">
+<aside th:replace="~{fragments/layout :: sidebar}"></aside>
+<main class="conteudo">
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+    <div class="topo-pagina">
+        <div>
+            <h1 th:text="'Olá, ' + ${usuario.nome} + '!'">Olá!</h1>
+            <p class="subtitulo">O que você quer fazer no UMC Carona?</p>
+        </div>
+    </div>
+
+    <div class="painel-resumo" th:if="${resumo != null}">
+        <div class="painel-kpi">
+            <span class="painel-kpi-valor" th:text="${resumo.veiculos}">0</span>
+            <span class="painel-kpi-rotulo">Veículos</span>
+        </div>
+        <div class="painel-kpi">
+            <span class="painel-kpi-valor" th:text="${resumo.caronasOferecidas}">0</span>
+            <span class="painel-kpi-rotulo">Minhas caronas</span>
+        </div>
+        <div class="painel-kpi">
+            <span class="painel-kpi-valor" th:text="${resumo.reservas}">0</span>
+            <span class="painel-kpi-rotulo">Reservas ativas</span>
+        </div>
+    </div>
+
+    <div class="grade-inicio">
+        <a class="card card-acao" th:href="@{/caronas}">
+            <h3>Buscar carona</h3>
+            <p>Veja viagens abertas com destino ou origem na UMC.</p>
+        </a>
+        <a class="card card-acao" th:href="@{/caronas/nova}">
+            <h3>Oferecer carona</h3>
+            <p>Marque no mapa o ponto de partida e publique sua viagem.</p>
+        </a>
+        <a class="card card-acao" th:href="@{/reservas/minhas}">
+            <h3>Minhas reservas</h3>
+            <p>Acompanhe pedidos que você fez como passageiro.</p>
+        </a>
+        <a class="card card-acao" th:href="@{/caronas/minhas}">
+            <h3>Minhas caronas</h3>
+            <p>Gerencie caronas que você oferece e aceite passageiros.</p>
+        </a>
+        <a class="card card-acao" th:href="@{/veiculos}">
+            <h3>Meus veículos</h3>
+            <p>Cadastre o carro usado nas caronas que você oferece.</p>
+        </a>
+        <a class="card card-acao" th:href="@{/perfil}">
+            <h3>Meu perfil</h3>
+            <p>Atualize nome, curso e senha da sua conta.</p>
+        </a>
+    </div>
+</main>
+</body>
+</html>

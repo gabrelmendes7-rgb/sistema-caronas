@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Oferecer carona')}"></head>
+<head th:replace="~{fragments/layout :: head-mapa('Oferecer carona')}"></head>
 <body class="app-shell">
 <aside th:replace="~{fragments/layout :: sidebar}"></aside>
 <main class="conteudo">
@@ -10,10 +10,12 @@
             <h1>Oferecer carona</h1>
             <p class="subtitulo">A UMC (<strong th:text="${campus.nome}"></strong>) deve ser origem ou destino da viagem.</p>
         </div>
+        <a class="btn btn-secundario" style="width:auto;margin:0;" th:href="@{/painel}">Voltar</a>
     </div>
 
     <div class="card">
-        <form th:action="@{/caronas}" th:object="${form}" method="post">
+        <form th:action="@{/caronas}" th:object="${form}" method="post" id="form-carona"
+              th:attr="data-ano-min=${anoAtual},data-ano-max=${anoMaximo},data-dias-max=15">
             <p class="erro" th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
 
             <div class="campo">
@@ -24,27 +26,69 @@
                 <span class="erro" th:errors="*{sentido}"></span>
             </div>
 
-            <div class="campo">
-                <label class="obrigatorio" for="latitudePartida">Latitude da partida</label>
-                <input type="number" step="any" id="latitudePartida" th:field="*{latitudePartida}" required>
-                <span class="erro" th:errors="*{latitudePartida}"></span>
+            <div class="campo mapa-bloco">
+                <label class="obrigatorio">Ponto de partida no mapa</label>
+                <p class="mapa-dica">Clique no mapa para marcar onde a carona começa. O círculo azul é a área do campus (1 km).
+                    Você pode arrastar o marcador para ajustar.</p>
+                <div id="mapa-config" class="sr-only"
+                     th:attr="data-campus-lat=${campus.latitude},data-campus-lng=${campus.longitude},
+                     data-campus-raio=${campus.raioMetros},data-campus-nome=${campus.nome},
+                     data-somente-leitura=false"></div>
+                <div id="mapa-partida" class="mapa-leaflet" role="application" aria-label="Mapa da partida"></div>
+                <p id="coords-status" class="mapa-coords">Marque um ponto no mapa.</p>
             </div>
 
-            <div class="campo">
-                <label class="obrigatorio" for="longitudePartida">Longitude da partida</label>
-                <input type="number" step="any" id="longitudePartida" th:field="*{longitudePartida}" required>
-                <span class="erro" th:errors="*{longitudePartida}"></span>
-            </div>
+            <input type="hidden" id="latitudePartida" th:field="*{latitudePartida}">
+            <input type="hidden" id="longitudePartida" th:field="*{longitudePartida}">
+            <span class="erro" th:errors="*{latitudePartida}"></span>
+            <span class="erro" th:errors="*{longitudePartida}"></span>
 
             <div class="campo">
                 <label for="destino">Destino (quando a carona sai da UMC)</label>
-                <input type="text" id="destino" th:field="*{destino}" maxlength="150">
+                <input type="text" id="destino" th:field="*{destino}" maxlength="150"
+                       placeholder="Ex.: Centro, Suzano, estação...">
                 <span class="erro" th:errors="*{destino}"></span>
             </div>
 
             <div class="campo">
-                <label class="obrigatorio" for="dataHoraSaida">Data e hora da saída</label>
-                <input type="datetime-local" id="dataHoraSaida" th:field="*{dataHoraSaida}" required>
+                <label class="obrigatorio">Data e hora da saída</label>
+                <p class="mapa-dica">Agende no máximo até
+                    <strong th:text="${#temporals.format(dataLimiteSaida, 'dd/MM/yyyy')}"></strong>
+                    (15 dias a partir de hoje). A saída deve ser no futuro.</p>
+                <div class="campo-data-hora">
+                    <div>
+                        <label class="rotulo-aux">Data</label>
+                        <div class="campo-data-partes">
+                            <input type="number" id="diaSaida" name="diaSaidaAux" min="1" max="31"
+                                   placeholder="Dia" required inputmode="numeric" aria-label="Dia">
+                            <select id="mesSaida" name="mesSaidaAux" required aria-label="Mês">
+                                <option value="" disabled selected>Mês</option>
+                                <option value="1">Jan</option>
+                                <option value="2">Fev</option>
+                                <option value="3">Mar</option>
+                                <option value="4">Abr</option>
+                                <option value="5">Mai</option>
+                                <option value="6">Jun</option>
+                                <option value="7">Jul</option>
+                                <option value="8">Ago</option>
+                                <option value="9">Set</option>
+                                <option value="10">Out</option>
+                                <option value="11">Nov</option>
+                                <option value="12">Dez</option>
+                            </select>
+                            <select id="anoSaida" name="anoSaidaAux" required aria-label="Ano">
+                                <option value="" disabled selected>Ano</option>
+                                <option th:value="${anoAtual}" th:text="${anoAtual}"></option>
+                                <option th:value="${anoMaximo}" th:text="${anoMaximo}"></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="rotulo-aux" for="horaSaida">Hora</label>
+                        <input type="time" id="horaSaida" name="horaSaidaAux" required step="60">
+                    </div>
+                </div>
+                <input type="hidden" th:field="*{dataHoraSaida}" id="dataHoraSaida">
                 <span class="erro" th:errors="*{dataHoraSaida}"></span>
             </div>
 
@@ -68,9 +112,13 @@
             </div>
 
             <button type="submit" class="btn btn-primario" style="width:auto;">Publicar carona</button>
-            <a class="btn btn-secundario" style="margin-left:8px;" th:href="@{/caronas}">Cancelar</a>
+            <a class="btn btn-secundario" style="margin-left:8px;" th:href="@{/painel}">Cancelar</a>
         </form>
     </div>
 </main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script th:src="@{/js/caronas-mapa.js}"></script>
+<script th:src="@{/js/carona-form.js}"></script>
 </body>
 </html>

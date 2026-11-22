@@ -32,8 +32,8 @@ import static org.mockito.Mockito.when;
 
 class CaronaServiceTest {
 
-    private static final double LAT_UMC = -23.5217;
-    private static final double LON_UMC = -46.1886;
+    private static final double LAT_UMC = -23.516962;
+    private static final double LON_UMC = -46.182685;
 
     private CaronaRepository caronas;
     private ReservaRepository reservas;

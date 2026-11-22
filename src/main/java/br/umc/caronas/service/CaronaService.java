@@ -45,6 +45,14 @@ public class CaronaService {
 
     @Transactional
     public Carona criar(CaronaForm form, Usuario motorista) {
+        LocalDateTime saida = form.getDataHoraSaida();
+        if (saida == null || !saida.isAfter(LocalDateTime.now())) {
+            throw new RegraNegocioException("A saída deve ser em uma data e hora futuras");
+        }
+        if (saida.isAfter(LocalDateTime.now().plusDays(15))) {
+            throw new RegraNegocioException("A saída não pode ser mais de 15 dias no futuro");
+        }
+
         // Regra 2: o veículo precisa existir e pertencer ao motorista (senão 404/403).
         Veiculo veiculo = veiculoService.buscarDoProprietario(form.getVeiculoId(), motorista);
 

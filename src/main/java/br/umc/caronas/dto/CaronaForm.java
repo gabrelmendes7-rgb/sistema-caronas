@@ -1,6 +1,7 @@
 package br.umc.caronas.dto;
 
 import br.umc.caronas.model.SentidoCarona;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Future;
@@ -98,5 +99,13 @@ public class CaronaForm {
 
     public void setVeiculoId(Long veiculoId) {
         this.veiculoId = veiculoId;
+    }
+
+    @AssertTrue(message = "A saída não pode ser mais de 15 dias no futuro")
+    public boolean isDataHoraDentroDoLimite() {
+        if (dataHoraSaida == null) {
+            return true;
+        }
+        return !dataHoraSaida.isAfter(LocalDateTime.now().plusDays(15));
     }
 }
