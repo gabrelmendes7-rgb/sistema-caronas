@@ -144,12 +144,22 @@ class CaronaServiceTest {
     @Test
     void fluxoCriadaEmAndamentoConcluida() {
         Carona carona = carona(StatusCarona.CRIADA);
+        carona.setDataHoraSaida(LocalDateTime.now().minusMinutes(1));
 
         service.iniciar(10L, motorista);
         assertEquals(StatusCarona.EM_ANDAMENTO, carona.getStatusCarona());
 
         service.concluir(10L, motorista);
         assertEquals(StatusCarona.CONCLUIDA, carona.getStatusCarona());
+    }
+
+    @Test
+    void naoIniciaAntesDoHorarioProgramado() {
+        Carona carona = carona(StatusCarona.CRIADA);
+        carona.setDataHoraSaida(LocalDateTime.now().plusHours(2));
+
+        assertThrows(RegraNegocioException.class, () -> service.iniciar(10L, motorista));
+        assertEquals(StatusCarona.CRIADA, carona.getStatusCarona());
     }
 
     @Test

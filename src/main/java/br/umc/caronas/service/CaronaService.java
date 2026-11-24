@@ -108,11 +108,24 @@ public class CaronaService {
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Carona não encontrada"));
     }
 
+    @Transactional(readOnly = true)
+    public boolean podeIniciar(Carona carona) {
+        if (carona.getStatusCarona() != StatusCarona.CRIADA) {
+            return false;
+        }
+        return !carona.getDataHoraSaida().isAfter(LocalDateTime.now());
+    }
+
     @Transactional
     public void iniciar(Long id, Usuario motorista) {
         Carona carona = buscarDoMotorista(id, motorista);
         if (carona.getStatusCarona() != StatusCarona.CRIADA) {
             throw new RegraNegocioException("Só é possível iniciar uma carona que ainda está aberta");
+        }
+        if (carona.getDataHoraSaida().isAfter(LocalDateTime.now())) {
+            throw new RegraNegocioException(
+                    "Só é possível iniciar a carona a partir de "
+                            + carona.getDataHoraSaida().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")));
         }
         carona.setStatusCarona(StatusCarona.EM_ANDAMENTO);
     }

@@ -103,6 +103,7 @@ public class CaronaController {
         model.addAttribute("menuAtivo", ehMotorista ? "minhas-caronas" : "caronas");
         model.addAttribute("campus", campusService.getCampus());
         model.addAttribute("carona", carona);
+        model.addAttribute("podeIniciar", caronaService.podeIniciar(carona));
         model.addAttribute("ehMotorista", ehMotorista);
         if (ehMotorista) {
             model.addAttribute("reservas", reservaService.listarDaCarona(carona));

@@ -39,10 +39,14 @@
 
     <div th:if="${ehMotorista}" class="card" style="margin-bottom:20px;">
         <div class="acoes" style="margin-bottom:16px;flex-wrap:wrap;gap:8px;">
-            <form th:if="${carona.statusCarona.name() == 'CRIADA'}"
+            <form th:if="${podeIniciar}"
                   th:action="@{/caronas/{id}/iniciar(id=${carona.id})}" method="post">
                 <button type="submit" class="btn btn-primario" style="width:auto;">Iniciar carona</button>
             </form>
+            <p th:if="${carona.statusCarona.name() == 'CRIADA' and !podeIniciar}" class="mapa-dica" style="margin:0;">
+                O botão para iniciar fica disponível a partir de
+                <strong th:text="${#temporals.format(carona.dataHoraSaida, 'dd/MM/yyyy HH:mm')}"></strong>.
+            </p>
             <form th:if="${carona.statusCarona.name() == 'CRIADA'}"
                   th:action="@{/caronas/{id}/cancelar(id=${carona.id})}" method="post"
                   onsubmit="return confirm('Cancelar esta carona?');">
