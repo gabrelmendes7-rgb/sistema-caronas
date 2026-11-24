@@ -36,6 +36,20 @@
             <td th:text="${reserva.statusReserva.descricao}"></td>
             <td class="acoes">
                 <a th:href="@{/caronas/{id}(id=${reserva.carona.id})}">Ver carona</a>
+                <form th:if="${reserva.carona.statusCarona.name() == 'CONCLUIDA'
+                        and reserva.statusReserva.name() == 'ACEITA' and reserva.notaMotorista == null}"
+                      th:action="@{/reservas/{id}/avaliar(id=${reserva.id})}" method="post" style="display:inline-flex;gap:6px;align-items:center;margin-top:6px;">
+                    <select name="nota" required aria-label="Nota para o motorista" style="width:auto;">
+                        <option value="">Avaliar</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                    <button type="submit" class="btn btn-secundario" style="width:auto;">OK</button>
+                </form>
+                <span th:if="${reserva.notaMotorista != null}">Nota enviada: <strong th:text="${reserva.notaMotorista}"></strong></span>
                 <form th:if="${reserva.statusReserva.name() == 'PENDENTE' or reserva.statusReserva.name() == 'ACEITA'}"
                       th:action="@{/reservas/{id}/cancelar(id=${reserva.id})}" method="post"
                       onsubmit="return confirm('Cancelar esta reserva?');">

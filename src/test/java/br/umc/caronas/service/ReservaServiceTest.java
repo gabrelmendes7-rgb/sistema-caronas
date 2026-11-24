@@ -7,6 +7,7 @@ import br.umc.caronas.model.StatusCarona;
 import br.umc.caronas.model.StatusReserva;
 import br.umc.caronas.model.Usuario;
 import br.umc.caronas.repository.ReservaRepository;
+import br.umc.caronas.repository.UsuarioRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
@@ -27,6 +28,7 @@ import static org.mockito.Mockito.when;
 class ReservaServiceTest {
 
     private ReservaRepository reservas;
+    private UsuarioRepository usuarios;
     private CaronaService caronaService;
     private ReservaService service;
 
@@ -37,8 +39,9 @@ class ReservaServiceTest {
     @BeforeEach
     void preparar() {
         reservas = mock(ReservaRepository.class);
+        usuarios = mock(UsuarioRepository.class);
         caronaService = mock(CaronaService.class);
-        service = new ReservaService(reservas, caronaService);
+        service = new ReservaService(reservas, caronaService, usuarios);
 
         motorista = usuario(1L);
         passageiro = usuario(2L);
@@ -195,5 +198,35 @@ class ReservaServiceTest {
         reserva(StatusReserva.CANCELADA);
 
         assertThrows(RegraNegocioException.class, () -> service.cancelar(99L, passageiro));
+    }
+
+    @Test
+    void passageiroAvaliaMotoristaAposCaronaConcluida() {
+        carona.setStatusCarona(StatusCarona.CONCLUIDA);
+        Reserva reserva = reserva(StatusReserva.ACEITA);
+        when(reservas.mediaNotasDoMotorista(1L)).thenReturn(4.0);
+
+        service.avaliarMotorista(99L, passageiro, 4);
+
+        assertEquals(4, reserva.getNotaMotorista());
+        assertEquals(4.0, motorista.getAvaliacao());
+        verify(usuarios).save(motorista);
+    }
+
+    @Test
+    void naoAvaliaCaronaAindaAberta() {
+        Reserva reserva = reserva(StatusReserva.ACEITA);
+
+        assertThrows(RegraNegocioException.class, () -> service.avaliarMotorista(99L, passageiro, 5));
+        verify(usuarios, never()).save(any());
+    }
+
+    @Test
+    void naoAvaliaDuasVezes() {
+        carona.setStatusCarona(StatusCarona.CONCLUIDA);
+        Reserva reserva = reserva(StatusReserva.ACEITA);
+        reserva.setNotaMotorista(3);
+
+        assertThrows(RegraNegocioException.class, () -> service.avaliarMotorista(99L, passageiro, 5));
     }
 }

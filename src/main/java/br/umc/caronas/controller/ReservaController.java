@@ -10,6 +10,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -56,6 +57,21 @@ public class ReservaController {
     public String recusar(@PathVariable Long id, RedirectAttributes redirect) {
         Usuario usuario = usuarioService.usuarioLogado();
         return decidir(id, redirect, () -> reservaService.recusar(id, usuario), "Solicitação recusada.");
+    }
+
+    @PostMapping("/reservas/{id}/avaliar")
+    public String avaliar(@PathVariable Long id,
+                          @RequestParam int nota,
+                          RedirectAttributes redirect) {
+        Usuario usuario = usuarioService.usuarioLogado();
+        try {
+            reservaService.avaliarMotorista(id, usuario, nota);
+            redirect.addFlashAttribute("sucesso", "Obrigado pela avaliação.");
+        } catch (RegraNegocioException e) {
+            redirect.addFlashAttribute("erro", e.getMessage());
+        }
+        Long caronaId = reservaService.caronaIdDa(id);
+        return "redirect:/caronas/" + caronaId;
     }
 
     @PostMapping("/reservas/{id}/cancelar")

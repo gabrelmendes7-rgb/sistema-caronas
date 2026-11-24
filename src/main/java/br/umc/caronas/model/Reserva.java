@@ -37,6 +37,9 @@ public class Reserva {
     @JoinColumn(name = "carona_id", nullable = false)
     private Carona carona;
 
+    @Column(name = "nota_motorista")
+    private Integer notaMotorista;
+
     public boolean estaAtiva() {
         return statusReserva == StatusReserva.PENDENTE || statusReserva == StatusReserva.ACEITA;
     }
@@ -79,5 +82,13 @@ public class Reserva {
 
     public void setCarona(Carona carona) {
         this.carona = carona;
+    }
+
+    public Integer getNotaMotorista() {
+        return notaMotorista;
+    }
+
+    public void setNotaMotorista(Integer notaMotorista) {
+        this.notaMotorista = notaMotorista;
     }
 }

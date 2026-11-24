@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS reserva (
   status_reserva   VARCHAR(20) NOT NULL,
   passageiro_id    BIGINT      NOT NULL,
   carona_id        BIGINT      NOT NULL,
+  nota_motorista   INT         NULL,
   CONSTRAINT fk_reserva_passageiro FOREIGN KEY (passageiro_id) REFERENCES usuario (id),
   CONSTRAINT fk_reserva_carona     FOREIGN KEY (carona_id)     REFERENCES carona (id),
   INDEX idx_reserva_carona_passageiro (carona_id, passageiro_id)

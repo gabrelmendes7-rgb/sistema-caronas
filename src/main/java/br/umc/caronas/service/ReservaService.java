@@ -3,9 +3,11 @@ package br.umc.caronas.service;
 import br.umc.caronas.exception.RegraNegocioException;
 import br.umc.caronas.model.Carona;
 import br.umc.caronas.model.Reserva;
+import br.umc.caronas.model.StatusCarona;
 import br.umc.caronas.model.StatusReserva;
 import br.umc.caronas.model.Usuario;
 import br.umc.caronas.repository.ReservaRepository;
+import br.umc.caronas.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -24,10 +26,14 @@ public class ReservaService {
 
     private final ReservaRepository reservas;
     private final CaronaService caronaService;
+    private final UsuarioRepository usuarios;
 
-    public ReservaService(ReservaRepository reservas, CaronaService caronaService) {
+    public ReservaService(ReservaRepository reservas,
+                          CaronaService caronaService,
+                          UsuarioRepository usuarios) {
         this.reservas = reservas;
         this.caronaService = caronaService;
+        this.usuarios = usuarios;
     }
 
     /** Passageiro pede uma vaga. A reserva nasce PENDENTE e ainda não ocupa vaga. */
@@ -118,6 +124,46 @@ public class ReservaService {
     @Transactional(readOnly = true)
     public Long caronaIdDa(Long reservaId) {
         return buscar(reservaId).getCarona().getId();
+    }
+
+    @Transactional(readOnly = true)
+    public Reserva buscarReservaDoPassageiro(Carona carona, Usuario passageiro) {
+        return reservas.findFirstByCaronaAndPassageiroOrderByDataSolicitacaoDesc(carona, passageiro)
+                .orElse(null);
+    }
+
+    @Transactional(readOnly = true)
+    public boolean podeAvaliarMotorista(Reserva reserva) {
+        if (reserva == null) {
+            return false;
+        }
+        Carona carona = reserva.getCarona();
+        return carona.getStatusCarona() == StatusCarona.CONCLUIDA
+                && reserva.getStatusReserva() == StatusReserva.ACEITA
+                && reserva.getNotaMotorista() == null;
+    }
+
+  /** Passageiro avalia o motorista após a carona concluída (1 nota por reserva aceita). */
+    @Transactional
+    public void avaliarMotorista(Long reservaId, Usuario passageiro, int nota) {
+        if (nota < 1 || nota > 5) {
+            throw new RegraNegocioException("A nota deve ser de 1 a 5");
+        }
+        Reserva reserva = buscar(reservaId);
+        if (!reserva.getPassageiro().getId().equals(passageiro.getId())) {
+            throw new ResponseStatusException(FORBIDDEN, "Só o passageiro pode avaliar esta viagem");
+        }
+        if (!podeAvaliarMotorista(reserva)) {
+            throw new RegraNegocioException("Esta reserva não está elegível para avaliação");
+        }
+        reserva.setNotaMotorista(nota);
+        reservas.save(reserva);
+        Usuario motorista = reserva.getCarona().getMotorista();
+        Double media = reservas.mediaNotasDoMotorista(motorista.getId());
+        if (media != null) {
+            motorista.setAvaliacao(Math.round(media * 10.0) / 10.0);
+            usuarios.save(motorista);
+        }
     }
 
     private Reserva buscar(Long id) {

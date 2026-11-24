@@ -114,6 +114,9 @@ public class CaronaController {
             model.addAttribute("reservas", reservaService.listarDaCarona(carona));
         } else {
             model.addAttribute("jaReservou", reservaService.temReservaAtiva(carona, usuario));
+            var minhaReserva = reservaService.buscarReservaDoPassageiro(carona, usuario);
+            model.addAttribute("minhaReserva", minhaReserva);
+            model.addAttribute("podeAvaliar", reservaService.podeAvaliarMotorista(minhaReserva));
         }
         return "carona/detalhe";
     }

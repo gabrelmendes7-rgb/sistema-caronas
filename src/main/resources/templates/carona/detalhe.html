@@ -21,7 +21,7 @@
         <p>Vagas: <strong th:text="${carona.vagasDisponiveis} + ' de ' + ${carona.vagasTotais}"></strong></p>
         <p>Status: <strong th:text="${carona.statusCarona.descricao}"></strong></p>
         <p>Motorista: <strong th:text="${carona.motorista.nome}"></strong>
-            (avaliação <span th:text="${carona.motorista.avaliacao}"></span>)</p>
+            (avaliação <span th:text="${#numbers.formatDecimal(carona.motorista.avaliacao, 1, 1)}"></span>)</p>
         <p>Veículo:
             <strong th:text="${carona.veiculo.modelo} + ', ' + ${carona.veiculo.cor} + ', ' + ${carona.veiculo.placaFormatada}"></strong></p>
     </div>
@@ -98,6 +98,25 @@
               th:action="@{/caronas/{id}/reservas(id=${carona.id})}" method="post">
             <button type="submit" class="btn btn-primario" style="width:auto;">Solicitar vaga</button>
         </form>
+        <div th:if="${podeAvaliar}" style="margin-top:16px;">
+            <h2 style="margin-top:0;font-size:1.05rem;">Avaliar motorista</h2>
+            <p class="mapa-dica">Como foi a viagem? Dê uma nota de 1 a 5 para <strong th:text="${carona.motorista.nome}"></strong>.</p>
+            <form th:action="@{/reservas/{id}/avaliar(id=${minhaReserva.id})}" method="post" class="acoes" style="align-items:center;gap:8px;">
+                <label for="nota-detalhe" class="sr-only">Nota</label>
+                <select id="nota-detalhe" name="nota" required style="width:auto;max-width:120px;">
+                    <option value="">Nota</option>
+                    <option value="1">1 estrela</option>
+                    <option value="2">2 estrelas</option>
+                    <option value="3">3 estrelas</option>
+                    <option value="4">4 estrelas</option>
+                    <option value="5">5 estrelas</option>
+                </select>
+                <button type="submit" class="btn btn-primario" style="width:auto;">Enviar avaliação</button>
+            </form>
+        </div>
+        <p th:if="${minhaReserva != null and minhaReserva.notaMotorista != null}" class="mapa-dica" style="margin-top:12px;">
+            Você avaliou este motorista com <strong th:text="${minhaReserva.notaMotorista}"></strong> estrela(s).
+        </p>
     </div>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
