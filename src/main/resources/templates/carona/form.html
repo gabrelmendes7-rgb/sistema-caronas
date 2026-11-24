@@ -32,6 +32,8 @@
                 <div id="mapa-config" class="sr-only"
                      th:attr="data-campus-lat=${campus.latitude},data-campus-lng=${campus.longitude},
                      data-campus-raio=${campus.raioMetros},data-campus-nome=${campus.nome},
+                     data-mogi-lat-min=${mogi.latMin()},data-mogi-lat-max=${mogi.latMax()},
+                     data-mogi-lng-min=${mogi.lngMin()},data-mogi-lng-max=${mogi.lngMax()},
                      data-sentido=${form.sentido},data-somente-leitura=false"></div>
                 <div id="mapa-partida" class="mapa-leaflet" role="application" aria-label="Mapa da partida"></div>
                 <p id="coords-status" class="mapa-coords">Marque um ponto no mapa.</p>

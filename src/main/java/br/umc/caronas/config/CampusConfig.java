@@ -4,6 +4,6 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-@EnableConfigurationProperties(CampusProperties.class)
+@EnableConfigurationProperties({CampusProperties.class, MogiAreaProperties.class})
 public class CampusConfig {
 }

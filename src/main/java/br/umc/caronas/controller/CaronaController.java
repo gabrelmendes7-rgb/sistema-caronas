@@ -7,6 +7,7 @@ import br.umc.caronas.model.SentidoCarona;
 import br.umc.caronas.model.Usuario;
 import br.umc.caronas.service.CampusService;
 import br.umc.caronas.service.CaronaService;
+import br.umc.caronas.service.MogiAreaService;
 import br.umc.caronas.service.ReservaService;
 import br.umc.caronas.service.UsuarioService;
 import br.umc.caronas.service.VeiculoService;
@@ -31,17 +32,20 @@ public class CaronaController {
     private final UsuarioService usuarioService;
     private final VeiculoService veiculoService;
     private final CampusService campusService;
+    private final MogiAreaService mogiAreaService;
 
     public CaronaController(CaronaService caronaService,
                             ReservaService reservaService,
                             UsuarioService usuarioService,
                             VeiculoService veiculoService,
-                            CampusService campusService) {
+                            CampusService campusService,
+                            MogiAreaService mogiAreaService) {
         this.caronaService = caronaService;
         this.reservaService = reservaService;
         this.usuarioService = usuarioService;
         this.veiculoService = veiculoService;
         this.campusService = campusService;
+        this.mogiAreaService = mogiAreaService;
     }
 
     @GetMapping("/caronas")
@@ -102,6 +106,7 @@ public class CaronaController {
         boolean ehMotorista = carona.getMotorista().getId().equals(usuario.getId());
         model.addAttribute("menuAtivo", ehMotorista ? "minhas-caronas" : "caronas");
         model.addAttribute("campus", campusService.getCampus());
+        model.addAttribute("mogi", mogiAreaService.getArea());
         model.addAttribute("carona", carona);
         model.addAttribute("podeIniciar", caronaService.podeIniciar(carona));
         model.addAttribute("ehMotorista", ehMotorista);
@@ -150,5 +155,6 @@ public class CaronaController {
         model.addAttribute("veiculos", veiculoService.listarDo(usuario));
         model.addAttribute("sentidos", SentidoCarona.values());
         model.addAttribute("campus", campusService.getCampus());
+        model.addAttribute("mogi", mogiAreaService.getArea());
     }
 }

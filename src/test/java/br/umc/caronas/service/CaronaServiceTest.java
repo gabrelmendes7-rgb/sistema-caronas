@@ -1,6 +1,7 @@
 package br.umc.caronas.service;
 
 import br.umc.caronas.config.CampusProperties;
+import br.umc.caronas.config.MogiAreaProperties;
 import br.umc.caronas.dto.CaronaForm;
 import br.umc.caronas.exception.RegraNegocioException;
 import br.umc.caronas.model.Carona;
@@ -50,7 +51,9 @@ class CaronaServiceTest {
         veiculoService = mock(VeiculoService.class);
         CampusService campus =
                 new CampusService(new CampusProperties("UMC - Campus Mogi das Cruzes", LAT_UMC, LON_UMC, 1000));
-        service = new CaronaService(caronas, reservas, veiculoService, campus);
+        MogiAreaService mogi = new MogiAreaService(
+                new MogiAreaProperties(-23.62, -23.42, -46.35, -46.02));
+        service = new CaronaService(caronas, reservas, veiculoService, campus, mogi);
 
         motorista = new Usuario();
         motorista.setId(1L);
@@ -104,6 +107,14 @@ class CaronaServiceTest {
         Carona criada = service.criar(form(SentidoCarona.PARA_UMC, -23.55, -46.30, "qualquer coisa"), motorista);
 
         assertEquals("UMC - Campus Mogi das Cruzes", criada.getDestino());
+    }
+
+    @Test
+    void caronaParaAUmcRejeitaPartidaForaDeMogi() {
+        CaronaForm fora = form(SentidoCarona.PARA_UMC, -23.5505, -46.6333, null);
+
+        assertThrows(RegraNegocioException.class, () -> service.criar(fora, motorista));
+        verify(caronas, never()).save(any());
     }
 
     @Test

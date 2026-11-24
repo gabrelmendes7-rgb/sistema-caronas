@@ -32,15 +32,18 @@ public class CaronaService {
     private final ReservaRepository reservas;
     private final VeiculoService veiculoService;
     private final CampusService campusService;
+    private final MogiAreaService mogiAreaService;
 
     public CaronaService(CaronaRepository caronas,
                          ReservaRepository reservas,
                          VeiculoService veiculoService,
-                         CampusService campusService) {
+                         CampusService campusService,
+                         MogiAreaService mogiAreaService) {
         this.caronas = caronas;
         this.reservas = reservas;
         this.veiculoService = veiculoService;
         this.campusService = campusService;
+        this.mogiAreaService = mogiAreaService;
     }
 
     @Transactional
@@ -76,6 +79,10 @@ public class CaronaService {
      */
     private void aplicarRegraDaUmc(Carona carona, CaronaForm form) {
         if (form.getSentido() == SentidoCarona.PARA_UMC) {
+            if (!mogiAreaService.dentroDeMogi(form.getLatitudePartida(), form.getLongitudePartida())) {
+                throw new RegraNegocioException(
+                        "Para ir à UMC, o ponto de partida precisa estar em Mogi das Cruzes");
+            }
             carona.setDestino(campusService.getCampus().nome());
             return;
         }
