@@ -31,7 +31,7 @@
         <div id="mapa-config" class="sr-only"
              th:attr="data-campus-lat=${campus.latitude},data-campus-lng=${campus.longitude},
              data-campus-raio=${campus.raioMetros},data-campus-nome=${campus.nome},
-             data-somente-leitura=true"></div>
+             data-sentido=${carona.sentido},data-somente-leitura=true"></div>
         <input type="hidden" id="latitudePartida" th:value="${carona.latitudePartida}">
         <input type="hidden" id="longitudePartida" th:value="${carona.longitudePartida}">
         <div id="mapa-partida" class="mapa-leaflet" role="img" aria-label="Mapa da partida da carona"></div>

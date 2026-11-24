@@ -59,9 +59,8 @@ public class CaronaController {
         CaronaForm form = new CaronaForm();
         form.setSentido(SentidoCarona.PARA_UMC);
         form.setVagasTotais(3);
-        var campus = campusService.getCampus();
-        form.setLatitudePartida(campus.latitude());
-        form.setLongitudePartida(campus.longitude());
+        form.setLatitudePartida(-23.52);
+        form.setLongitudePartida(-46.20);
         prepararFormulario(model, usuario);
         model.addAttribute("menuAtivo", "oferecer");
         model.addAttribute("form", form);

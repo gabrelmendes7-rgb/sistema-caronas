@@ -28,12 +28,11 @@
 
             <div class="campo mapa-bloco">
                 <label class="obrigatorio">Ponto de partida no mapa</label>
-                <p class="mapa-dica">Clique no mapa para marcar onde a carona começa. O círculo azul é a área do campus (1 km).
-                    Você pode arrastar o marcador para ajustar.</p>
+                <p id="mapa-dica" class="mapa-dica">Clique no mapa para marcar onde a carona começa em Mogi das Cruzes.</p>
                 <div id="mapa-config" class="sr-only"
                      th:attr="data-campus-lat=${campus.latitude},data-campus-lng=${campus.longitude},
                      data-campus-raio=${campus.raioMetros},data-campus-nome=${campus.nome},
-                     data-somente-leitura=false"></div>
+                     data-sentido=${form.sentido},data-somente-leitura=false"></div>
                 <div id="mapa-partida" class="mapa-leaflet" role="application" aria-label="Mapa da partida"></div>
                 <p id="coords-status" class="mapa-coords">Marque um ponto no mapa.</p>
             </div>
@@ -43,7 +42,7 @@
             <span class="erro" th:errors="*{latitudePartida}"></span>
             <span class="erro" th:errors="*{longitudePartida}"></span>
 
-            <div class="campo">
+            <div class="campo" id="campo-destino" th:style="${form.sentido.name() == 'SAINDO_DA_UMC'} ? '' : 'display:none'">
                 <label for="destino">Destino (quando a carona sai da UMC)</label>
                 <input type="text" id="destino" th:field="*{destino}" maxlength="150"
                        placeholder="Ex.: Centro, Suzano, estação...">
