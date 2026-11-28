@@ -51,7 +51,8 @@ Não use o phpMyAdmin para criar usuário. Só ligue o MySQL e rode o comando ac
 - `/caronas/minhas`: caronas que eu ofereço. `/caronas/{id}`: detalhe, com as solicitações para o motorista.
 - `/reservas/minhas`: caronas que eu pedi. O motorista aceita ou recusa na tela da carona.
 - A carona precisa ter a UMC como origem ou destino. Saindo da UMC, a partida deve estar a até 400 m do campus
-  (`app.campus.raio-metros` em `application.properties`). Indo para a UMC, a partida fica no retângulo de Mogi.
+  (`app.campus.raio-metros` em `application.properties`). Indo para a UMC, a partida precisa estar dentro do
+  município de Mogi das Cruzes (malha do IBGE, não um retângulo). Suzano, Poá e Itaquaquecetuba ficam de fora.
 - `vagasDisponiveis` fica entre 0 e `vagasTotais`: aceitar uma reserva decrementa, cancelar uma reserva aceita
   incrementa. O banco também confere isso (`CHECK`) e a coluna `versao` evita duas aceitações simultâneas.
 - Testes das regras: `.\mvnw.cmd test` (não precisam de banco).

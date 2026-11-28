@@ -51,20 +51,52 @@
 
 
     let circuloCampus = null;
-
-    let retanguloMogi = null;
-
+    let contornoMogi = null;
+    let anelMogi = null;
     let marcadorCampus = null;
 
-    function limitesMogi() {
-        const latMin = parseFloat(config.dataset.mogiLatMin, 10);
-        const latMax = parseFloat(config.dataset.mogiLatMax, 10);
-        const lngMin = parseFloat(config.dataset.mogiLngMin, 10);
-        const lngMax = parseFloat(config.dataset.mogiLngMax, 10);
-        if ([latMin, latMax, lngMin, lngMax].some(Number.isNaN)) {
-            return null;
+    function dentroDoAnel(lat, lng, anel) {
+        let dentro = false;
+        for (let i = 0, j = anel.length - 1; i < anel.length; j = i++) {
+            const latI = anel[i][0];
+            const lngI = anel[i][1];
+            const latJ = anel[j][0];
+            const lngJ = anel[j][1];
+            const cruza = (lngI > lng) !== (lngJ > lng)
+                && lat < (latJ - latI) * (lng - lngI) / (lngJ - lngI) + latI;
+            if (cruza) {
+                dentro = !dentro;
+            }
         }
-        return [[latMin, lngMin], [latMax, lngMax]];
+        return dentro;
+    }
+
+    let contornoPedido = false;
+
+    function carregarContorno() {
+        const url = config.dataset.contornoMogi;
+        if (!url || contornoPedido) {
+            return;
+        }
+        contornoPedido = true;
+        fetch(url)
+            .then(function (resposta) { return resposta.json(); })
+            .then(function (geo) {
+                const coords = geo.features[0].geometry.coordinates[0];
+                anelMogi = coords.map(function (p) { return [p[1], p[0]]; });
+                contornoMogi = L.geoJSON(geo, {
+                    style: {
+                        color: "#1565c0",
+                        weight: 2,
+                        dashArray: "6 4",
+                        fillColor: "#1565c0",
+                        fillOpacity: 0.08
+                    }
+                });
+                if (!saindoDaUmc()) {
+                    contornoMogi.addTo(mapa);
+                }
+            });
     }
 
 
@@ -100,7 +132,7 @@
             const raio = Math.round(campusRaio);
             mapaDica.textContent = saindo
                 ? "Clique no mapa para marcar a saída no campus. O círculo azul é a área do campus (" + raio + " m). Você pode arrastar o marcador."
-                : "Clique no mapa para marcar onde a carona começa em Mogi das Cruzes. O pin do campus é só referência do destino (não marque a partida no campus).";
+                : "Clique dentro do contorno azul: ele é o limite de Mogi das Cruzes. Suzano fica de fora. O pin do campus é só o destino.";
 
         }
 
@@ -145,22 +177,12 @@
         }
 
         if (!saindoDaUmc()) {
-            const box = limitesMogi();
-            if (box) {
-                if (retanguloMogi) {
-                    mapa.removeLayer(retanguloMogi);
-                }
-                retanguloMogi = L.rectangle(box, {
-                    color: "#1565c0",
-                    weight: 1,
-                    dashArray: "6 4",
-                    fillColor: "#1565c0",
-                    fillOpacity: 0.06
-                }).addTo(mapa);
+            carregarContorno();
+            if (contornoMogi && !mapa.hasLayer(contornoMogi)) {
+                contornoMogi.addTo(mapa);
             }
-        } else if (retanguloMogi) {
-            mapa.removeLayer(retanguloMogi);
-            retanguloMogi = null;
+        } else if (contornoMogi) {
+            mapa.removeLayer(contornoMogi);
         }
 
         if (!marcadorCampus) {
@@ -189,6 +211,10 @@
 
         }
 
+        if (!saindoDaUmc() && anelMogi && !dentroDoAnel(lat, lng, anelMogi)) {
+            coordsStatus.textContent = "Esse ponto está fora de Mogi das Cruzes.";
+            return;
+        }
         coordsStatus.textContent = "Partida: " + lat.toFixed(5) + ", " + lng.toFixed(5);
 
     }

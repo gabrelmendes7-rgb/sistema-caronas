@@ -1,7 +1,6 @@
 package br.umc.caronas.service;
 
 import br.umc.caronas.config.CampusProperties;
-import br.umc.caronas.config.MogiAreaProperties;
 import br.umc.caronas.dto.CaronaForm;
 import br.umc.caronas.exception.RegraNegocioException;
 import br.umc.caronas.model.Carona;
@@ -51,9 +50,7 @@ class CaronaServiceTest {
         veiculoService = mock(VeiculoService.class);
         CampusService campus =
                 new CampusService(new CampusProperties("UMC - Campus Mogi das Cruzes", LAT_UMC, LON_UMC, 1000));
-        MogiAreaService mogi = new MogiAreaService(
-                new MogiAreaProperties(-23.62, -23.42, -46.35, -46.02));
-        service = new CaronaService(caronas, reservas, veiculoService, campus, mogi);
+        service = new CaronaService(caronas, reservas, veiculoService, campus, new MogiAreaService());
 
         motorista = new Usuario();
         motorista.setId(1L);
@@ -93,7 +90,7 @@ class CaronaServiceTest {
 
     @Test
     void caronaNasceCriadaComTodasAsVagasLivres() {
-        Carona criada = service.criar(form(SentidoCarona.PARA_UMC, -23.55, -46.30, null), motorista);
+        Carona criada = service.criar(form(SentidoCarona.PARA_UMC, -23.52, -46.19, null), motorista);
 
         assertEquals(StatusCarona.CRIADA, criada.getStatusCarona());
         assertEquals(3, criada.getVagasTotais());
@@ -104,7 +101,7 @@ class CaronaServiceTest {
 
     @Test
     void caronaParaAUmcTemOCampusComoDestino() {
-        Carona criada = service.criar(form(SentidoCarona.PARA_UMC, -23.55, -46.30, "qualquer coisa"), motorista);
+        Carona criada = service.criar(form(SentidoCarona.PARA_UMC, -23.52, -46.19, "qualquer coisa"), motorista);
 
         assertEquals("UMC - Campus Mogi das Cruzes", criada.getDestino());
     }
@@ -119,7 +116,7 @@ class CaronaServiceTest {
 
     @Test
     void caronaSaindoDaUmcExigePartidaNoCampus() {
-        CaronaForm longe = form(SentidoCarona.SAINDO_DA_UMC, -23.55, -46.30, "Suzano");
+        CaronaForm longe = form(SentidoCarona.SAINDO_DA_UMC, -23.5428, -46.3108, "Suzano");
 
         assertThrows(RegraNegocioException.class, () -> service.criar(longe, motorista));
         verify(caronas, never()).save(any());
@@ -145,7 +142,7 @@ class CaronaServiceTest {
                 .thenThrow(new ResponseStatusException(HttpStatus.FORBIDDEN, "de outra pessoa"));
 
         ResponseStatusException erro = assertThrows(ResponseStatusException.class,
-                () -> service.criar(form(SentidoCarona.PARA_UMC, -23.55, -46.30, null), motorista));
+                () -> service.criar(form(SentidoCarona.PARA_UMC, -23.52, -46.19, null), motorista));
         assertEquals(HttpStatus.FORBIDDEN, erro.getStatusCode());
         verify(caronas, never()).save(any());
     }
