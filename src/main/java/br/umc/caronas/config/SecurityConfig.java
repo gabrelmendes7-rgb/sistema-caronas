@@ -19,7 +19,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/cadastro", "/login", "/css/**", "/js/**", "/acesso-negado", "/error")
+                        .requestMatchers("/", "/cadastro", "/login", "/css/**", "/js/**", "/img/**", "/acesso-negado", "/error")
                         .permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
