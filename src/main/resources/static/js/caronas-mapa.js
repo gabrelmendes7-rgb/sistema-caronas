@@ -97,10 +97,9 @@
 
         if (mapaDica) {
 
+            const raio = Math.round(campusRaio);
             mapaDica.textContent = saindo
-
-                ? "Clique no mapa para marcar a saída no campus. O círculo azul é a área do campus (1 km). Você pode arrastar o marcador."
-
+                ? "Clique no mapa para marcar a saída no campus. O círculo azul é a área do campus (" + raio + " m). Você pode arrastar o marcador."
                 : "Clique no mapa para marcar onde a carona começa em Mogi das Cruzes. O pin do campus é só referência do destino (não marque a partida no campus).";
 
         }

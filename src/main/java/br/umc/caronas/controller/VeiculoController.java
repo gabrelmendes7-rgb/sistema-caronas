@@ -1,5 +1,6 @@
 package br.umc.caronas.controller;
 
+import br.umc.caronas.catalogo.CoresVeiculo;
 import br.umc.caronas.dto.VeiculoForm;
 import br.umc.caronas.exception.RegraNegocioException;
 import br.umc.caronas.model.Usuario;
@@ -14,6 +15,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import java.util.List;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -25,6 +28,11 @@ public class VeiculoController {
     public VeiculoController(VeiculoService veiculoService, UsuarioService usuarioService) {
         this.veiculoService = veiculoService;
         this.usuarioService = usuarioService;
+    }
+
+    @ModelAttribute("cores")
+    public List<String> cores() {
+        return CoresVeiculo.LISTA;
     }
 
     @GetMapping("/veiculos")
@@ -50,6 +58,9 @@ public class VeiculoController {
                         Model model,
                         RedirectAttributes redirect) {
         Usuario usuario = usuarioService.usuarioLogado();
+        if (semErro(result, "cor") && !CoresVeiculo.contem(form.getCor())) {
+            result.rejectValue("cor", "lista", "Selecione uma cor da lista");
+        }
         if (result.hasErrors()) {
             model.addAttribute("menuAtivo", "veiculos");
             model.addAttribute("titulo", "Novo veículo");
@@ -85,6 +96,9 @@ public class VeiculoController {
                             Model model,
                             RedirectAttributes redirect) {
         Usuario usuario = usuarioService.usuarioLogado();
+        if (semErro(result, "cor") && !CoresVeiculo.contem(form.getCor())) {
+            result.rejectValue("cor", "lista", "Selecione uma cor da lista");
+        }
         if (result.hasErrors()) {
             model.addAttribute("menuAtivo", "veiculos");
             model.addAttribute("titulo", "Editar veículo");
@@ -114,5 +128,9 @@ public class VeiculoController {
             redirect.addFlashAttribute("erro", e.getMessage());
         }
         return "redirect:/veiculos";
+    }
+
+    private boolean semErro(BindingResult result, String campo) {
+        return result.getFieldErrors().stream().noneMatch(erro -> campo.equals(erro.getField()));
     }
 }

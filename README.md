@@ -10,27 +10,33 @@ Integrantes: veja [INTEGRANTES.md](INTEGRANTES.md).
 ## Pré-requisitos
 
 - JDK 21 ou superior
-- MySQL 8.0.16 ou superior em execução
-- Não é necessário instalar o Maven: use `mvnw` / `mvnw.cmd`
+- MySQL 8 em execução (na sala, use o XAMPP)
+- Não é necessário instalar o Maven: use `mvnw.cmd`
 
-## Como rodar
+## Como rodar na sala (XAMPP)
 
-1. Copie `.env.example` para `.env` e preencha usuário e senha do seu MySQL:
+O XAMPP já traz o usuário `root` com **senha vazia**. Não precisa criar usuário nem banco na mão.
+
+1. Abra o **XAMPP Control Panel** e clique em **Start** só no **MySQL**. O Apache não é usado.
+2. Na pasta do projeto, no PowerShell:
 
    ```powershell
+   cd C:\Projetos\sistema-caronas
    Copy-Item .env.example .env
-   ```
-
-2. (Opcional) Crie o banco manualmente com `database/schema.sql`. Se não fizer isso, a aplicação cria o banco
-   `caronas_umc` e as tabelas automaticamente na primeira execução.
-
-3. Suba a aplicação:
-
-   ```powershell
    .\mvnw.cmd spring-boot:run
    ```
 
-4. Acesse <http://localhost:8080>.
+3. Abra <http://localhost:8080>.
+
+O arquivo `.env.example` já vem com `DB_USERNAME=root` e `DB_PASSWORD=` vazio. A aplicação também usa esses valores se o `.env` não existir. O banco `caronas_umc` é criado sozinho na primeira subida.
+
+### Se aparecer "Access denied" ou "Communications link failure"
+
+- **Access denied for user 'root'**: o MySQL dessa máquina tem senha. Abra o `.env` e coloque a senha depois do igual, sem aspas: `DB_PASSWORD=a-senha-daqui`. Salve e suba de novo.
+- **Communications link failure**: o MySQL do XAMPP não está verde (Start).
+- **Port 8080 already in use**: outro `spring-boot:run` ainda está aberto. Feche aquele terminal ou encerre o processo Java.
+
+Não use o phpMyAdmin para criar usuário. Só ligue o MySQL e rode o comando acima.
 
 ## O que já funciona
 
@@ -44,8 +50,8 @@ Integrantes: veja [INTEGRANTES.md](INTEGRANTES.md).
 - `/caronas`: busca por destino (só caronas abertas e com saída futura). `/caronas/nova`: oferecer carona.
 - `/caronas/minhas`: caronas que eu ofereço. `/caronas/{id}`: detalhe, com as solicitações para o motorista.
 - `/reservas/minhas`: caronas que eu pedi. O motorista aceita ou recusa na tela da carona.
-- A carona precisa ter a UMC como origem ou destino. Saindo da UMC, a partida deve estar a até 1 km do campus
-  (`app.campus.*` em `application.properties`).
+- A carona precisa ter a UMC como origem ou destino. Saindo da UMC, a partida deve estar a até 400 m do campus
+  (`app.campus.raio-metros` em `application.properties`). Indo para a UMC, a partida fica no retângulo de Mogi.
 - `vagasDisponiveis` fica entre 0 e `vagasTotais`: aceitar uma reserva decrementa, cancelar uma reserva aceita
   incrementa. O banco também confere isso (`CHECK`) e a coluna `versao` evita duas aceitações simultâneas.
 - Testes das regras: `.\mvnw.cmd test` (não precisam de banco).
@@ -59,5 +65,5 @@ UPDATE usuario SET perfil = 'ADMIN' WHERE email = 'seu-email@exemplo.com';
 
 ## Configurações sensíveis
 
-A senha do banco **não está no código**. O `application.properties` lê `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`
-de variáveis de ambiente ou do arquivo `.env` (que está no `.gitignore`).
+O `application.properties` lê `DB_URL`, `DB_USERNAME` e `DB_PASSWORD` do arquivo `.env` (que está no `.gitignore`).
+Se o `.env` não existir, vale o padrão do XAMPP: usuário `root` e senha vazia. Não commite senha real.

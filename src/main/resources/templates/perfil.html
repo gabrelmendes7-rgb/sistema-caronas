@@ -29,7 +29,12 @@
 
             <div class="campo">
                 <label class="obrigatorio" for="curso">Curso</label>
-                <input type="text" id="curso" th:field="*{curso}" required maxlength="100">
+                <select id="curso" th:field="*{curso}" required>
+                    <option value="">Selecione</option>
+                    <option th:if="${form.curso != null and !#lists.contains(cursos, form.curso)}"
+                            th:value="${form.curso}" th:text="${form.curso}"></option>
+                    <option th:each="c : ${cursos}" th:value="${c}" th:text="${c}"></option>
+                </select>
                 <span class="erro" th:errors="*{curso}"></span>
             </div>
 

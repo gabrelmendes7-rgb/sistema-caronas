@@ -22,14 +22,20 @@
 
             <div class="campo">
                 <label class="obrigatorio" for="cor">Cor</label>
-                <input type="text" id="cor" th:field="*{cor}" required maxlength="30">
+                <select id="cor" th:field="*{cor}" required>
+                    <option value="">Selecione</option>
+                    <option th:if="${form.cor != null and !#lists.contains(cores, form.cor)}"
+                            th:value="${form.cor}" th:text="${form.cor}"></option>
+                    <option th:each="c : ${cores}" th:value="${c}" th:text="${c}"></option>
+                </select>
                 <span class="erro" th:errors="*{cor}"></span>
             </div>
 
             <div class="campo">
                 <label class="obrigatorio" for="placa">Placa</label>
                 <input type="text" id="placa" th:field="*{placa}" required maxlength="8"
-                       placeholder="ABC-1234 ou ABC1D23">
+                       autocomplete="off" placeholder="ABC-1234 ou ABC1D23"
+                       style="text-transform:uppercase;">
                 <span class="erro" th:errors="*{placa}"></span>
             </div>
 
@@ -38,5 +44,6 @@
         </form>
     </div>
 </main>
+<script th:src="@{/js/mascaras.js}"></script>
 </body>
 </html>

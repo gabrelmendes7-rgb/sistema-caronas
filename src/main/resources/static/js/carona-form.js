@@ -11,7 +11,6 @@
 
     const diasMax = parseInt(form.dataset.diasMax || "15", 10);
     const anoMin = parseInt(form.dataset.anoMin || String(new Date().getFullYear()), 10);
-    const anoMax = parseInt(form.dataset.anoMax || String(anoMin), 10);
 
     function doisDigitos(n) {
         return String(n).padStart(2, "0");
@@ -71,8 +70,8 @@
             return false;
         }
         const ano = parseInt(anoSaida.value, 10);
-        if (ano < anoMin || ano > anoMax) {
-            alert("Ano fora do período permitido para agendar a carona.");
+        if (!/^\d{4}$/.test(anoSaida.value) || ano < anoMin) {
+            alert("Informe o ano com 4 dígitos, igual ou maior que " + anoMin + ".");
             return false;
         }
         const saida = new Date(isoData + "T" + hora + ":00");
@@ -89,6 +88,18 @@
         dataHoraHidden.value = isoData + "T" + hora;
         return true;
     }
+
+    diaSaida.addEventListener("input", function () {
+        let valor = diaSaida.value.replace(/\D/g, "").slice(0, 2);
+        if (valor && parseInt(valor, 10) > 31) {
+            valor = "31";
+        }
+        diaSaida.value = valor;
+    });
+
+    anoSaida.addEventListener("input", function () {
+        anoSaida.value = anoSaida.value.replace(/\D/g, "").slice(0, 4);
+    });
 
     partirValorOculto();
 

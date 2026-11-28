@@ -60,8 +60,9 @@
                     <div>
                         <label class="rotulo-aux">Data</label>
                         <div class="campo-data-partes">
-                            <input type="number" id="diaSaida" name="diaSaidaAux" min="1" max="31"
-                                   placeholder="Dia" required inputmode="numeric" aria-label="Dia">
+                            <input type="text" id="diaSaida" name="diaSaidaAux" maxlength="2"
+                                   placeholder="Dia" required inputmode="numeric" aria-label="Dia"
+                                   autocomplete="off">
                             <select id="mesSaida" name="mesSaidaAux" required aria-label="Mês">
                                 <option value="" disabled selected>Mês</option>
                                 <option value="1">Jan</option>
@@ -77,11 +78,9 @@
                                 <option value="11">Nov</option>
                                 <option value="12">Dez</option>
                             </select>
-                            <select id="anoSaida" name="anoSaidaAux" required aria-label="Ano">
-                                <option value="" disabled selected>Ano</option>
-                                <option th:value="${anoAtual}" th:text="${anoAtual}"></option>
-                                <option th:value="${anoMaximo}" th:text="${anoMaximo}"></option>
-                            </select>
+                            <input type="text" id="anoSaida" name="anoSaidaAux" required maxlength="4"
+                                   inputmode="numeric" placeholder="Ano" aria-label="Ano"
+                                   autocomplete="off" th:attr="data-ano-min=${anoAtual}">
                         </div>
                     </div>
                     <div>

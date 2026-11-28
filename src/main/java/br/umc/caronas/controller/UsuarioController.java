@@ -1,5 +1,6 @@
 package br.umc.caronas.controller;
 
+import br.umc.caronas.catalogo.CursosUmc;
 import br.umc.caronas.dto.CadastroUsuarioForm;
 import br.umc.caronas.dto.PerfilForm;
 import br.umc.caronas.exception.RegraNegocioException;
@@ -12,6 +13,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import java.util.List;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -21,6 +24,11 @@ public class UsuarioController {
 
     public UsuarioController(UsuarioService usuarioService) {
         this.usuarioService = usuarioService;
+    }
+
+    @ModelAttribute("cursos")
+    public List<String> cursos() {
+        return CursosUmc.LISTA;
     }
 
     @GetMapping("/cadastro")
@@ -43,6 +51,9 @@ public class UsuarioController {
         }
         if (semErro(result, "ra") && usuarioService.raEmUso(form.getRa())) {
             result.rejectValue("ra", "duplicado", "RA já cadastrado");
+        }
+        if (semErro(result, "curso") && !CursosUmc.contem(form.getCurso())) {
+            result.rejectValue("curso", "lista", "Selecione um curso da lista");
         }
         if (result.hasErrors()) {
             return "cadastro";
@@ -81,6 +92,10 @@ public class UsuarioController {
         }
         if (trocarSenha && !usuarioService.senhaConfere(usuario, form.getSenhaAtual())) {
             result.rejectValue("senhaAtual", "incorreta", "Senha atual incorreta");
+        }
+        if (semErro(result, "curso") && !CursosUmc.contem(form.getCurso())
+                && (usuario.getCurso() == null || !form.getCurso().trim().equals(usuario.getCurso()))) {
+            result.rejectValue("curso", "lista", "Selecione um curso da lista");
         }
         if (result.hasErrors()) {
             model.addAttribute("menuAtivo", "perfil");
